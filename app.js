@@ -191,7 +191,6 @@
   });
   // Окно Black Friday открывается само через 10 с: не чаще раза в сутки, не поверх меню, другого окна или заполняемой формы.
   // До 31.12.2026 включительно, потом не показывается.
-  var bfAutoAt = 0;
   (function () {
     if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
     var K = 'bf-auto', DAY = 864e5;
@@ -202,7 +201,6 @@
         || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) || document.visibilityState === 'hidden';
       if (busy) { if (++tries < 12) setTimeout(show, 5000); return; }
       popSet(true, '', 'auto');
-      bfAutoAt = Date.now();
       try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
       if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday' });
     }
@@ -211,7 +209,7 @@
 
   // Баннер акции при уходе со страницы: на компьютере – увод курсора за верхний край окна,
   // на телефоне – кнопка «назад» (первое нажатие показывает баннер, второе уводит).
-  // Раз в сутки, не поверх меню, другого окна и заполняемой формы, не раньше чем через 30 с после автоокна.
+  // Раз в сутки, не поверх меню, другого окна и заполняемой формы.
   // Заголовок – со своей страницы: «−20 % на замену масла BYD». До 31.12.2026 включительно.
   (function () {
     if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
@@ -220,7 +218,7 @@
     var proverka = /[?&]bftest=1/.test(location.search);
     try { if (!proverka && Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
 
-    // Таймер: 10 минут, общий на визит, после нуля строка прячется, но акция остаётся.
+    // Таймер: минута, после нуля строка прячется, но акция и форма остаются.
     function timer() {
       var el = $('.pop__timer b', pop), str = $('.pop__timer', pop), do_ = 0;
       if (!el) return;
@@ -238,10 +236,14 @@
     }
 
     function mozhno() {
-      var ae = document.activeElement;
-      return !pokazan && !pop.classList.contains('open') && !hdr.classList.contains('open')
-        && !$('form.sent') && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))
-        && (proverka || Date.now() - bfAutoAt > 30000);
+      var ae = document.activeElement, pr;
+      if (pokazan) pr = 'уже показан';
+      else if (pop.classList.contains('open')) pr = 'открыто другое окно';
+      else if (hdr.classList.contains('open')) pr = 'открыто меню';
+      else if ($('form.sent')) pr = 'заявка уже отправлена';
+      else if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) pr = 'человек заполняет форму';
+      if (pr && proverka && window.console) console.log('[баннер при уходе] не показан: ' + pr);
+      return !pr;
     }
     function show(src) {
       if (!mozhno()) return false;
@@ -252,12 +254,14 @@
       if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday-uhod', istochnik: src });
       return true;
     }
+    // Курсор ушёл за пределы окна вверх: relatedTarget пустой – значит вышли из документа, а не к своей шапке.
     document.addEventListener('mouseout', function (e) {
-      if (e.clientY <= 0 && !e.relatedTarget) show('kursor');
+      if (e.clientY <= 10 && !e.relatedTarget) show('kursor');
     });
     document.documentElement.addEventListener('mouseleave', function (e) {
-      if (e.clientY <= 0) show('kursor');
+      if (e.clientY <= 10) show('kursor');
     });
+    window.addEventListener('blur', function () { if (proverka && window.console) console.log('[баннер при уходе] окно браузера потеряло фокус'); });
     if (matchMedia('(hover: none)').matches) {
       try { history.pushState({ bfExit: 1 }, '', location.href); } catch (e) {}
       addEventListener('popstate', function () { if (!show('nazad')) history.back(); });
