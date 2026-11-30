@@ -121,7 +121,7 @@
   var zapForm = $('#zapis form[data-form]'), pop = null, popBox = null, popBack = null;
   if (zapForm) {
     pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('aria-hidden', 'true');
-    pop.innerHTML = '<div class="pop__bg" data-pop-close></div><div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h"><button class="pop__x" type="button" data-pop-close aria-label="Закрыть">×</button><span class="pop__tag"><i></i>Black Friday · до 31 декабря</span><b class="pop__h" id="pop-h"></b><p class="pop__sub"></p>'
+    pop.innerHTML = '<div class="pop__bg" data-pop-close></div><div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h"><button class="pop__x" type="button" data-pop-close aria-label="Закрыть">×</button><span class="pop__tag"><i></i>Black Friday · до 31 декабря</span><b class="pop__h" id="pop-h"></b><p class="pop__sub"></p><p class="pop__timer">Предложение на этой странице действует ещё <b>10:00</b></p>'
       + '<ul class="pop__promo"><li>Компьютерная диагностика, ТО, текущий ремонт, запчасти</li><li><b>Бесплатно:</b> диагностика подвески и проверка жидкостей</li>'
       + '<li><b>−5 % навсегда</b> на дальнейшее обслуживание</li><li>Сертификат на зарядку <b>FOREVO</b> первым 50 владельцам электромобилей</li></ul></div>';
     popBox = $('.pop__box', pop);
@@ -138,11 +138,37 @@
   }
   // Окно акции Black Friday (все ссылки из полосы .bf-top): свой заголовок, условия списком, пометка в заявке
   var POP_SUB = 'Оставьте телефон – перезвоним, уточним машину и подберём удобное время.';
+  // Тема страницы для баннера акции: «на замену масла BYD», «на работы по обслуживанию Zeekr 001».
+  // Берём из хлебных крошек: Главная / Услуги / Замена масла / BYD / Song Plus.
+  var BF_USL = {
+    'Кондиционер': 'на обслуживание кондиционера', 'Приложения': 'на установку приложений',
+    'Кузов': 'на кузовной ремонт', 'Тормоза': 'на тормоза', 'Диагностика': 'на диагностику',
+    'Батарея': 'на работы по высоковольтной батарее', 'ТО': 'на ТО', 'Мастер-аккаунт': 'на мастер-аккаунт',
+    'Замена масла': 'на замену масла', 'Pandora': 'на установку Pandora', 'Запчасти': 'на запчасти',
+    'Ремонт': 'на ремонт', 'Русификация': 'на русификацию', 'SIM и интернет': 'на SIM и интернет',
+    'Прошивка': 'на прошивку', 'Подвеска': 'на подвеску'
+  };
+  function bfTema() {
+    var vse = 'на все виды работ', c = $('.w-crumbs');
+    if (!c) return vse;
+    var p = c.textContent.split('/').map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (p[0] === 'Главная') p.shift();
+    var razdel = p.shift();
+    if (!p.length) return vse;
+    if (razdel === 'Марки') return 'на работы по обслуживанию ' + p.join(' ');
+    if (razdel === 'Услуги') {
+      var u = BF_USL[p[0]];
+      return u ? u + (p.length > 1 ? ' ' + p.slice(1).join(' ') : '') : vse;
+    }
+    return vse;
+  }
   function popSet(o, title, bf) {
     if (!pop) return;
     if (o) {
       popBack = document.activeElement; pop.classList.toggle('pop--bf', !!bf); pop.classList.toggle('pop--auto', bf === 'auto');
-      $('#pop-h').textContent = bf ? '−20 % на все виды работ в выходные' : (title || 'Записаться на сервис');
+      pop.classList.toggle('pop--exit', bf === 'exit');
+      $('#pop-h').textContent = bf === 'exit' ? '−20 % ' + bfTema()
+        : bf ? '−20 % на все виды работ в выходные' : (title || 'Записаться на сервис');
       $('.pop__sub', pop).textContent = bf ? 'Запишитесь на субботу или воскресенье – перезвоним и подтвердим время.' : POP_SUB;
       var pb = $('.pop__form button[type=submit]', pop);
       if (pb && pb.textContent !== 'Отправляем…') { pb.dataset.t = pb.dataset.t || pb.textContent; pb.textContent = bf ? 'Записаться на выходной' : pb.dataset.t; }
@@ -165,6 +191,7 @@
   });
   // Окно Black Friday открывается само через 10 с: не чаще раза в сутки, не поверх меню, другого окна или заполняемой формы.
   // До 31.12.2026 включительно, потом не показывается.
+  var bfAutoAt = 0;
   (function () {
     if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
     var K = 'bf-auto', DAY = 864e5;
@@ -175,10 +202,61 @@
         || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) || document.visibilityState === 'hidden';
       if (busy) { if (++tries < 12) setTimeout(show, 5000); return; }
       popSet(true, '', 'auto');
+      bfAutoAt = Date.now();
       try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
       if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday' });
     }
     setTimeout(show, 10000);
+  })();
+
+  // Баннер акции при уходе со страницы: на компьютере – увод курсора за верхний край окна,
+  // на телефоне – кнопка «назад» (первое нажатие показывает баннер, второе уводит).
+  // Раз в сутки, не поверх меню, другого окна и заполняемой формы, не раньше чем через 30 с после автоокна.
+  // Заголовок – со своей страницы: «−20 % на замену масла BYD». До 31.12.2026 включительно.
+  (function () {
+    if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
+    var K = 'bf-exit', DAY = 864e5, MIN = 10, pokazan = false;
+    try { if (Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
+
+    // Таймер: 10 минут, общий на визит, после нуля строка прячется, но акция остаётся.
+    function timer() {
+      var el = $('.pop__timer b', pop), str = $('.pop__timer', pop), do_ = 0;
+      if (!el) return;
+      try { do_ = +sessionStorage.getItem('bf-exit-do') || 0; } catch (e) {}
+      if (!do_ || do_ < Date.now()) {
+        do_ = Date.now() + MIN * 60000;
+        try { sessionStorage.setItem('bf-exit-do', String(do_)); } catch (e) {}
+      }
+      (function tick() {
+        var ost = Math.round((do_ - Date.now()) / 1000);
+        if (ost <= 0) { str.style.display = 'none'; return; }
+        el.textContent = Math.floor(ost / 60) + ':' + ('0' + (ost % 60)).slice(-2);
+        setTimeout(tick, 1000);
+      })();
+    }
+
+    function mozhno() {
+      var ae = document.activeElement;
+      return !pokazan && !pop.classList.contains('open') && !hdr.classList.contains('open')
+        && !$('.pop__form.sent', pop) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))
+        && Date.now() - bfAutoAt > 30000;
+    }
+    function show(src) {
+      if (!mozhno()) return false;
+      pokazan = true;
+      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      popSet(true, '', 'exit');
+      timer();
+      if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday-uhod', istochnik: src });
+      return true;
+    }
+    document.addEventListener('mouseout', function (e) {
+      if (e.clientY <= 0 && !e.relatedTarget) show('kursor');
+    });
+    if (matchMedia('(hover: none)').matches) {
+      try { history.pushState({ bfExit: 1 }, '', location.href); } catch (e) {}
+      addEventListener('popstate', function () { if (!show('nazad')) history.back(); });
+    }
   })();
   document.addEventListener('keydown', function (e) {
     if (!pop || !pop.classList.contains('open')) return;
@@ -227,7 +305,10 @@
         var l = el.closest('label'); fields[el.getAttribute('aria-label') || el.placeholder || (l && l.textContent.trim()) || el.name] = el.value.trim();
       });
       var hp = $('input[name=website]', f), popH = f.closest('.pop') && $('#pop-h');
-      if (popH && pop.classList.contains('pop--bf')) fields['Акция'] = 'Black Friday: −20 % при записи на Сб / Вс';
+      if (popH && pop.classList.contains('pop--exit')) {
+        fields['Акция'] = 'Black Friday: ' + popH.textContent + ' при записи на Сб / Вс';
+        fields['Окно'] = 'баннер при уходе со страницы';
+      } else if (popH && pop.classList.contains('pop--bf')) fields['Акция'] = 'Black Friday: −20 % при записи на Сб / Вс';
       if (popH && pop.classList.contains('pop--auto')) fields['Окно'] = 'всплыло само через 10 секунд';
       var data = { form: (popH ? (pop.classList.contains('pop--bf') ? 'Black Friday: запись на выходной' : popH.textContent) + ' (окно)' : btnText.trim()), name: nm ? nm.value.trim() : '', phone: tel.value,
         fields: fields, title: document.title, url: location.href, website: hp ? hp.value : '',
