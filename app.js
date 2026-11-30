@@ -290,6 +290,13 @@
       g.remove();
     });
     document.body.appendChild(g);
+    // Поднимаем шар, когда снизу выезжает липкая панель действий, чтобы они не наезжали друг на друга.
+    var bar = $('.tab.w-sticky');
+    if (bar && window.MutationObserver) {
+      var sync = function () { document.body.classList.toggle('gift-up', bar.classList.contains('show')); };
+      new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    }
   })();
 
   document.addEventListener('keydown', function (e) {

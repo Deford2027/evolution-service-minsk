@@ -934,7 +934,8 @@ body.bf-on .mg { top: 146px; }
   body.bf-on .mg { top: 68px; }
   /* Сидит выше липкой панели действий (.tab.w-sticky: высота 64, отступ 12). */
   body.bf-on .gift { display: block; position: fixed; z-index: 65; left: 8px;
-    bottom: calc(88px + env(safe-area-inset-bottom)); width: 124px; }
+    bottom: calc(16px + env(safe-area-inset-bottom)); width: 124px; transition: bottom .25s; }
+  body.bf-on.gift-up .gift { bottom: calc(88px + env(safe-area-inset-bottom)); }
   .gift__open { display: block; width: 124px; height: 124px; padding: 0; border: 0; background: none; cursor: pointer;
     animation: gift-float 3.6s ease-in-out infinite; }
   .gift__open img { display: block; width: 100%; height: auto; }
