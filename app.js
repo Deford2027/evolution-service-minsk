@@ -141,7 +141,7 @@
   function popSet(o, title, bf) {
     if (!pop) return;
     if (o) {
-      popBack = document.activeElement; pop.classList.toggle('pop--bf', !!bf);
+      popBack = document.activeElement; pop.classList.toggle('pop--bf', !!bf); pop.classList.toggle('pop--auto', bf === 'auto');
       $('#pop-h').textContent = bf ? '−20 % на все виды работ в выходные' : (title || 'Записаться на сервис');
       $('.pop__sub', pop).textContent = bf ? 'Запишитесь на субботу или воскресенье – перезвоним и подтвердим время.' : POP_SUB;
       var pb = $('.pop__form button[type=submit]', pop);
@@ -163,6 +163,23 @@
     }
     if (e.target.closest('[data-pop-close]')) popSet(false);
   });
+  // Окно Black Friday открывается само через 10 с: не чаще раза в сутки, не поверх меню, другого окна или заполняемой формы.
+  // До 31.12.2026 включительно, потом не показывается.
+  (function () {
+    if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
+    var K = 'bf-auto', DAY = 864e5;
+    try { if (Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
+    var tries = 0;
+    function show() {
+      var ae = document.activeElement, busy = pop.classList.contains('open') || hdr.classList.contains('open')
+        || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) || document.visibilityState === 'hidden';
+      if (busy) { if (++tries < 12) setTimeout(show, 5000); return; }
+      popSet(true, '', 'auto');
+      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday' });
+    }
+    setTimeout(show, 10000);
+  })();
   document.addEventListener('keydown', function (e) {
     if (!pop || !pop.classList.contains('open')) return;
     if (e.key === 'Escape') popSet(false);
@@ -211,6 +228,7 @@
       });
       var hp = $('input[name=website]', f), popH = f.closest('.pop') && $('#pop-h');
       if (popH && pop.classList.contains('pop--bf')) fields['Акция'] = 'Black Friday: −20 % при записи на Сб / Вс';
+      if (popH && pop.classList.contains('pop--auto')) fields['Окно'] = 'всплыло само через 10 секунд';
       var data = { form: (popH ? (pop.classList.contains('pop--bf') ? 'Black Friday: запись на выходной' : popH.textContent) + ' (окно)' : btnText.trim()), name: nm ? nm.value.trim() : '', phone: tel.value,
         fields: fields, title: document.title, url: location.href, website: hp ? hp.value : '',
         referrer: trail.referrer || '', utm: trail.utm || '', visits: trail.visits || 1, journey: (trail.journey || []).join('|') };
