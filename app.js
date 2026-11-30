@@ -123,7 +123,8 @@
     pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('aria-hidden', 'true');
     pop.innerHTML = '<div class="pop__bg" data-pop-close></div><div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h"><button class="pop__x" type="button" data-pop-close aria-label="Закрыть">×</button><span class="pop__tag"><i></i>Black Friday · до 31 декабря</span><b class="pop__h" id="pop-h"></b><p class="pop__sub"></p><p class="pop__timer">Предложение на этой странице действует ещё <b>1:00</b></p>'
       + '<ul class="pop__promo"><li>Компьютерная диагностика, ТО, текущий ремонт, запчасти</li><li><b>Бесплатно:</b> диагностика подвески и проверка жидкостей</li>'
-      + '<li><b>−5 % навсегда</b> на дальнейшее обслуживание</li><li>Сертификат на зарядку <b>FOREVO</b> первым 50 владельцам электромобилей</li></ul></div>';
+      + '<li><b>−5 % навсегда</b> на дальнейшее обслуживание</li><li>Сертификат на зарядку <b>FOREVO</b> первым 50 владельцам электромобилей</li></ul>'
+      + '<p class="pop__ruls"><a href="/evolution-service-minsk/terms-of-use/#akcii" target="_blank" rel="noopener">Условия акции</a></p></div>';
     popBox = $('.pop__box', pop);
     var pf = zapForm.cloneNode(true);
     pf.classList.remove('w-form', 'form--row'); pf.classList.add('pop__form');
