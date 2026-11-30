@@ -936,7 +936,7 @@ body.bf-on .mg { top: 146px; }
   body.bf-on .gift { display: block; position: fixed; z-index: 65; left: 8px;
     bottom: calc(88px + env(safe-area-inset-bottom)); width: 124px; }
   .gift__open { display: block; width: 124px; height: 124px; padding: 0; border: 0; background: none; cursor: pointer;
-    animation: gift-float 3.6s ease-in-out infinite; filter: drop-shadow(0 12px 20px rgba(0,0,0,.4)); }
+    animation: gift-float 3.6s ease-in-out infinite; }
   .gift__open img { display: block; width: 100%; height: auto; }
   .gift__x { position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border: 0; border-radius: 50%;
     background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
