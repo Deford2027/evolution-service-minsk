@@ -216,7 +216,9 @@
   (function () {
     if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
     var K = 'bf-exit', DAY = 864e5, MIN = 10, pokazan = false;
-    try { if (Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
+    // ?bftest=1 в адресе – показывать каждый раз, без ограничения «раз в сутки». Для проверки.
+    var proverka = /[?&]bftest=1/.test(location.search);
+    try { if (!proverka && Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
 
     // Таймер: 10 минут, общий на визит, после нуля строка прячется, но акция остаётся.
     function timer() {
@@ -239,12 +241,12 @@
       var ae = document.activeElement;
       return !pokazan && !pop.classList.contains('open') && !hdr.classList.contains('open')
         && !$('form.sent') && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))
-        && Date.now() - bfAutoAt > 30000;
+        && (proverka || Date.now() - bfAutoAt > 30000);
     }
     function show(src) {
       if (!mozhno()) return false;
-      pokazan = true;
-      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      pokazan = !proverka;
+      if (!proverka) try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
       popSet(true, '', 'exit');
       timer();
       if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday-uhod', istochnik: src });
@@ -252,6 +254,9 @@
     }
     document.addEventListener('mouseout', function (e) {
       if (e.clientY <= 0 && !e.relatedTarget) show('kursor');
+    });
+    document.documentElement.addEventListener('mouseleave', function (e) {
+      if (e.clientY <= 0) show('kursor');
     });
     if (matchMedia('(hover: none)').matches) {
       try { history.pushState({ bfExit: 1 }, '', location.href); } catch (e) {}
