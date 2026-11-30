@@ -268,6 +268,30 @@
       addEventListener('popstate', function () { if (!show('nazad')) history.back(); });
     }
   })();
+  // Телефон: вместо бегущей строки – плавающий шар с подарком. Открывает то же окно акции Black Friday.
+  // Появляется, только пока полоса акции активна (body.bf-on): та же дата окончания и то же закрытие.
+  (function () {
+    if (!pop || !document.body.classList.contains('bf-on')) return;
+    var K = 'bf-gift-closed';
+    try { if (sessionStorage.getItem(K)) return; } catch (e) {}
+    var g = document.createElement('aside');
+    g.className = 'gift';
+    g.setAttribute('aria-label', 'Акция Black Friday');
+    g.innerHTML = '<button class="gift__open" type="button" aria-label="Акция Black Friday: −20 % на все виды работ">'
+      + '<img src="/evolution-service-minsk/img/gift-bf.webp" width="360" height="360" alt="" decoding="async"></button>'
+      + '<span class="gift__lbl">−20 %</span>'
+      + '<button class="gift__x" type="button" aria-label="Скрыть">×</button>';
+    g.querySelector('.gift__open').addEventListener('click', function () {
+      popSet(true, '', 'bf');
+      if (window.evmGoal) evmGoal('formavspliv', { form: 'black-friday-shar' });
+    });
+    g.querySelector('.gift__x').addEventListener('click', function () {
+      try { sessionStorage.setItem(K, '1'); } catch (e) {}
+      g.remove();
+    });
+    document.body.appendChild(g);
+  })();
+
   document.addEventListener('keydown', function (e) {
     if (!pop || !pop.classList.contains('open')) return;
     if (e.key === 'Escape') popSet(false);
