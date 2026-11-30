@@ -121,7 +121,7 @@
   var zapForm = $('#zapis form[data-form]'), pop = null, popBox = null, popBack = null;
   if (zapForm) {
     pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('aria-hidden', 'true');
-    pop.innerHTML = '<div class="pop__bg" data-pop-close></div><div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h"><button class="pop__x" type="button" data-pop-close aria-label="Закрыть">×</button><span class="pop__tag"><i></i>Black Friday · до 31 декабря</span><b class="pop__h" id="pop-h"></b><p class="pop__sub"></p><p class="pop__timer">Предложение на этой странице действует ещё <b>10:00</b></p>'
+    pop.innerHTML = '<div class="pop__bg" data-pop-close></div><div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h"><button class="pop__x" type="button" data-pop-close aria-label="Закрыть">×</button><span class="pop__tag"><i></i>Black Friday · до 31 декабря</span><b class="pop__h" id="pop-h"></b><p class="pop__sub"></p><p class="pop__timer">Предложение на этой странице действует ещё <b>1:00</b></p>'
       + '<ul class="pop__promo"><li>Компьютерная диагностика, ТО, текущий ремонт, запчасти</li><li><b>Бесплатно:</b> диагностика подвески и проверка жидкостей</li>'
       + '<li><b>−5 % навсегда</b> на дальнейшее обслуживание</li><li>Сертификат на зарядку <b>FOREVO</b> первым 50 владельцам электромобилей</li></ul></div>';
     popBox = $('.pop__box', pop);
@@ -215,7 +215,7 @@
   // Заголовок – со своей страницы: «−20 % на замену масла BYD». До 31.12.2026 включительно.
   (function () {
     if (!pop || Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return;
-    var K = 'bf-exit', DAY = 864e5, MIN = 10, pokazan = false;
+    var K = 'bf-exit', DAY = 864e5, MIN = 1, pokazan = false;
     // ?bftest=1 в адресе – показывать каждый раз, без ограничения «раз в сутки». Для проверки.
     var proverka = /[?&]bftest=1/.test(location.search);
     try { if (!proverka && Date.now() - (+localStorage.getItem(K) || 0) < DAY) return; } catch (e) {}
