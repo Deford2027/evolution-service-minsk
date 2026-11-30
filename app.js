@@ -238,7 +238,7 @@
     function mozhno() {
       var ae = document.activeElement;
       return !pokazan && !pop.classList.contains('open') && !hdr.classList.contains('open')
-        && !$('.pop__form.sent', pop) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))
+        && !$('form.sent') && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))
         && Date.now() - bfAutoAt > 30000;
     }
     function show(src) {
