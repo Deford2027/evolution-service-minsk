@@ -941,9 +941,6 @@ body.bf-on .mg { top: 146px; }
   .gift__open img { display: block; width: 100%; height: auto; }
   .gift__x { position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border: 0; border-radius: 50%;
     background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
-  .gift__lbl { display: block; width: max-content; margin: 2px auto 0; white-space: nowrap;
-    padding: 4px 10px; border-radius: 999px; background: #0c0f10; color: #fff; font-size: 11px; font-weight: 700;
-    letter-spacing: .06em; pointer-events: none; }
 }
 @keyframes gift-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
 @media (prefers-reduced-motion: reduce) { .bf-top, .bf-top__trk, .bf-top__l i, .gift__open { animation: none; } }

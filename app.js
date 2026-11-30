@@ -279,7 +279,6 @@
     g.setAttribute('aria-label', 'Акция Black Friday');
     g.innerHTML = '<button class="gift__open" type="button" aria-label="Акция Black Friday: −20 % на все виды работ">'
       + '<img src="/evolution-service-minsk/img/gift-bf.webp" width="360" height="360" alt="" decoding="async"></button>'
-      + '<span class="gift__lbl">−20 %</span>'
       + '<button class="gift__x" type="button" aria-label="Скрыть">×</button>';
     g.querySelector('.gift__open').addEventListener('click', function () {
       popSet(true, '', 'bf');
