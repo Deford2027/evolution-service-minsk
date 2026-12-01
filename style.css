@@ -925,22 +925,36 @@ body.mg-lock { overflow: hidden; }
 body.bf-on .hdr { top: 66px; }
 body.bf-on .hdr.hide { transform: translateY(calc(-100% - 76px)); }
 body.bf-on .mg { top: 146px; }
-/* На телефоне вместо бегущей строки – плавающий шар с подарком, он открывает то же окно акции. */
+/* Плавающий шар с подарком – на всех ширинах, справа внизу. Открывает окно акции Black Friday.
+   На телефоне он заменяет бегущую строку, на десктопе идёт вместе с ней. */
 .gift { display: none; }
+body.bf-on .gift { display: block; position: fixed; z-index: 65; right: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom)); width: 124px; transition: bottom .25s; }
+.gift__open { display: block; width: 124px; height: 124px; padding: 0; border: 0; background: none; cursor: pointer;
+  animation: gift-float 3.6s ease-in-out infinite; }
+.gift__open img { display: block; width: 100%; height: auto; }
+.gift__x { position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
+@keyframes gift-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
+
+/* Салют из конфети при нажатии на шар: частицы вылетают из центра вверх и осыпаются. */
+.gift__conf { position: absolute; left: 50%; top: 50%; z-index: 2; width: 0; height: 0; pointer-events: none; }
+.gift__conf i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 2px;
+  animation: gift-conf 1s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes gift-conf {
+  0% { transform: translate(0, 0) scale(.5) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  48% { transform: translate(calc(var(--dx) * .6), var(--dy)) scale(1) rotate(calc(var(--rot) * .5)); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + var(--fall))) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+
 @media (max-width: 767px) {
   .bf-top { display: none; }
   body.bf-on .hdr { top: 0; }
   body.bf-on .hdr.hide { transform: translateY(-100%); }
   body.bf-on .mg { top: 68px; }
   /* Сидит выше липкой панели действий (.tab.w-sticky: высота 64, отступ 12). */
-  body.bf-on .gift { display: block; position: fixed; z-index: 65; left: 8px;
-    bottom: calc(16px + env(safe-area-inset-bottom)); width: 124px; transition: bottom .25s; }
+  body.bf-on .gift { right: 8px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   body.bf-on.gift-up .gift { bottom: calc(88px + env(safe-area-inset-bottom)); }
-  .gift__open { display: block; width: 124px; height: 124px; padding: 0; border: 0; background: none; cursor: pointer;
-    animation: gift-float 3.6s ease-in-out infinite; }
-  .gift__open img { display: block; width: 100%; height: auto; }
-  .gift__x { position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border: 0; border-radius: 50%;
-    background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
 }
-@keyframes gift-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
 @media (prefers-reduced-motion: reduce) { .bf-top, .bf-top__trk, .bf-top__l i, .gift__open { animation: none; } }
