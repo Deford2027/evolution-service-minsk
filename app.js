@@ -280,28 +280,21 @@
     g.innerHTML = '<button class="gift__open" type="button" aria-label="Акция Black Friday: −20 % на все виды работ">'
       + '<img src="/evolution-service-minsk/img/gift-bf.webp" width="360" height="360" alt="" decoding="async"></button>'
       + '<button class="gift__x" type="button" aria-label="Скрыть">×</button>';
-    // Нажали на шар: конфети вылетает из шара в сторону центра экрана, рассыпается там
-    // и осыпается, окно акции открывается следом.
+    // Нажали на шар: конфети разлетается из центра экрана и осыпается, окно акции открывается следом.
     var cvet = ['#136a66', '#1f8f87', '#f5c451', '#9fd8c7', '#0c0f10'];
     function konfeti() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
-      var r = g.getBoundingClientRect(),
-          ox = r.left + r.width / 2, oy = r.top + r.height / 2,
-          cx = innerWidth / 2, cy = innerHeight / 2,
-          put = Math.atan2(cy - oy, cx - ox),
-          D = Math.hypot(cx - ox, cy - oy) || Math.min(innerWidth, innerHeight) / 2,
-          box = document.createElement('div');
+      var box = document.createElement('div'),
+          R = Math.min(innerWidth, innerHeight);
       box.className = 'konf';
       box.setAttribute('aria-hidden', 'true');
-      box.style.setProperty('--x', Math.round(ox) + 'px');
-      box.style.setProperty('--y', Math.round(oy) + 'px');
       for (var i = 0; i < 70; i++) {
         var p = document.createElement('i'),
-            ug = put + (Math.random() * 2 - 1) * 0.85,
-            dl = D * (0.5 + Math.random() * 0.75);
+            ug = Math.random() * Math.PI * 2,
+            dl = R * (0.18 + Math.random() * 0.34);
         p.style.setProperty('--dx', Math.round(Math.cos(ug) * dl) + 'px');
-        p.style.setProperty('--dy', Math.round(Math.sin(ug) * dl) + 'px');
-        p.style.setProperty('--fall', Math.round(40 + Math.random() * 110) + 'px');
+        p.style.setProperty('--dy', Math.round(Math.sin(ug) * dl * 0.75) + 'px');
+        p.style.setProperty('--fall', Math.round(R * (0.2 + Math.random() * 0.3)) + 'px');
         p.style.setProperty('--rot', Math.round(Math.random() * 900 - 450) + 'deg');
         p.style.animationDelay = Math.round(Math.random() * 120) + 'ms';
         p.style.background = cvet[i % cvet.length];

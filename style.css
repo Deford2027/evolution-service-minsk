@@ -937,10 +937,9 @@ body.bf-on .gift { display: block; position: fixed; z-index: 65; right: 14px;
   background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
 @keyframes gift-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
 
-/* Салют из конфети при нажатии на шар: вылетает из самого шара в сторону центра экрана,
-   рассыпается там и осыпается, следом открывается окно акции. Точка вылета – в --x/--y. */
+/* Салют из конфети при нажатии на шар: разлетается из центра экрана и осыпается, потом открывается окно акции. */
 .konf { position: fixed; inset: 0; z-index: 115; pointer-events: none; overflow: hidden; }
-.konf i { position: absolute; left: var(--x); top: var(--y); width: 9px; height: 9px; margin: -5px 0 0 -5px; border-radius: 2px;
+.konf i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5px 0 0 -5px; border-radius: 2px;
   animation: konf 1.3s cubic-bezier(.15,.62,.36,1) forwards; }
 @keyframes konf {
   0% { transform: translate(0, 0) scale(.4) rotate(0deg); opacity: 0; }
