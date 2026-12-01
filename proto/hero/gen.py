@@ -40,10 +40,12 @@ CAR = (
 COMPOSITION = (
     "Composition: the LEFT third of the frame is deliberately empty, darker and uncluttered, showing only the shop "
     "floor and distant blurred background, so that text can be overlaid there. The car{who} clearly on the right side "
-    "of the frame."
+    "of the frame. The whole car fits inside the frame with some space around it, it is not cropped by the frame edges "
+    "and does not reach into the left third."
 )
 CLEAN = (
-    "Remove all badges, emblems and logos from the car, leaving clean body surfaces in their place. The license plate "
+    "Remove all badges, emblems and logos from the car, leaving clean body surfaces in their place. The wheel centre "
+    "caps are plain and smooth with no emblem. The license plate "
     "area is blank with no characters. Strictly no text, no lettering, no numbers, no signage, no brand names anywhere "
     "in the image. {hands}No watermark."
 )
