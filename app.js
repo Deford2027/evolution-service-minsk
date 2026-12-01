@@ -280,29 +280,31 @@
     g.innerHTML = '<button class="gift__open" type="button" aria-label="Акция Black Friday: −20 % на все виды работ">'
       + '<img src="/evolution-service-minsk/img/gift-bf.webp" width="360" height="360" alt="" decoding="async"></button>'
       + '<button class="gift__x" type="button" aria-label="Скрыть">×</button>';
-    // Нажали на шар: сначала салют из конфети, окно акции открывается сразу после него.
+    // Нажали на шар: конфети разлетается из центра экрана и осыпается, окно акции открывается следом.
     var cvet = ['#136a66', '#1f8f87', '#f5c451', '#9fd8c7', '#0c0f10'];
     function konfeti() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
-      var box = document.createElement('span');
-      box.className = 'gift__conf';
-      for (var i = 0; i < 26; i++) {
+      var box = document.createElement('div'),
+          R = Math.min(innerWidth, innerHeight);
+      box.className = 'konf';
+      box.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 70; i++) {
         var p = document.createElement('i'),
-            ug = (-90 + (Math.random() * 130 - 65)) * Math.PI / 180,
-            dl = 75 + Math.random() * 85;
+            ug = Math.random() * Math.PI * 2,
+            dl = R * (0.18 + Math.random() * 0.34);
         p.style.setProperty('--dx', Math.round(Math.cos(ug) * dl) + 'px');
-        p.style.setProperty('--dy', Math.round(Math.sin(ug) * dl) + 'px');
-        p.style.setProperty('--fall', Math.round(45 + Math.random() * 55) + 'px');
-        p.style.setProperty('--rot', Math.round(Math.random() * 720 - 360) + 'deg');
-        p.style.animationDelay = Math.round(Math.random() * 90) + 'ms';
+        p.style.setProperty('--dy', Math.round(Math.sin(ug) * dl * 0.75) + 'px');
+        p.style.setProperty('--fall', Math.round(R * (0.2 + Math.random() * 0.3)) + 'px');
+        p.style.setProperty('--rot', Math.round(Math.random() * 900 - 450) + 'deg');
+        p.style.animationDelay = Math.round(Math.random() * 120) + 'ms';
         p.style.background = cvet[i % cvet.length];
-        if (i % 3 === 0) { p.style.width = '6px'; p.style.height = '11px'; }
+        if (i % 3 === 0) { p.style.width = '7px'; p.style.height = '13px'; }
         if (i % 4 === 0) p.style.borderRadius = '50%';
         box.appendChild(p);
       }
-      g.appendChild(box);
-      setTimeout(function () { box.remove(); }, 1400);
-      return 340;
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 1600);
+      return 620;
     }
     g.querySelector('.gift__open').addEventListener('click', function () {
       var pauza = konfeti();

@@ -937,14 +937,14 @@ body.bf-on .gift { display: block; position: fixed; z-index: 65; right: 14px;
   background: rgba(12,15,16,.78); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
 @keyframes gift-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
 
-/* Салют из конфети при нажатии на шар: частицы вылетают из центра вверх и осыпаются. */
-.gift__conf { position: absolute; left: 50%; top: 50%; z-index: 2; width: 0; height: 0; pointer-events: none; }
-.gift__conf i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 2px;
-  animation: gift-conf 1s cubic-bezier(.2,.7,.4,1) forwards; }
-@keyframes gift-conf {
-  0% { transform: translate(0, 0) scale(.5) rotate(0deg); opacity: 0; }
-  12% { opacity: 1; }
-  48% { transform: translate(calc(var(--dx) * .6), var(--dy)) scale(1) rotate(calc(var(--rot) * .5)); opacity: 1; }
+/* Салют из конфети при нажатии на шар: разлетается из центра экрана и осыпается, потом открывается окно акции. */
+.konf { position: fixed; inset: 0; z-index: 115; pointer-events: none; overflow: hidden; }
+.konf i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5px 0 0 -5px; border-radius: 2px;
+  animation: konf 1.3s cubic-bezier(.15,.62,.36,1) forwards; }
+@keyframes konf {
+  0% { transform: translate(0, 0) scale(.4) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  45% { transform: translate(calc(var(--dx) * .72), var(--dy)) scale(1) rotate(calc(var(--rot) * .5)); opacity: 1; }
   100% { transform: translate(var(--dx), calc(var(--dy) + var(--fall))) scale(1) rotate(var(--rot)); opacity: 0; }
 }
 
