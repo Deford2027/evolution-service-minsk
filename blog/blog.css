@@ -57,6 +57,12 @@ main .bl-body h2 { margin-top: 40px; font: 500 28px/1.2 var(--font); letter-spac
 .bl-table th, .bl-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 .bl-table th { font-weight: 500; color: var(--muted); font-size: 13px; }
 .bl-table td:not(:first-child), .bl-table th:not(:first-child) { white-space: nowrap; }
+.bl-table.bl-table--wrap td, .bl-table.bl-table--wrap th { white-space: normal; vertical-align: top; }
+.bl-table--wrap td:first-child { font-weight: 500; color: var(--ink); }
+main .bl-body h3 { margin-top: 26px; font-size: 20px; color: var(--ink); }
+.bl-body ol { counter-reset: bl-n; }
+.bl-body ol li { position: relative; padding-left: 30px; counter-increment: bl-n; }
+.bl-body ol li::before { content: counter(bl-n) "."; position: absolute; left: 0; color: var(--green); font-weight: 600; }
 
 .bl-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; padding: 44px 48px; border-radius: var(--r); background: var(--green); color: #fff; }
 .bl-cta > div:first-child { flex: 1 1 420px; display: grid; gap: 12px; }

@@ -16,6 +16,6 @@
 - Генерация: скилл `codex`, рабочая папка `.genimg/` (в `.gitignore`), скрипты `gen.sh` и `apply.py` переиспользуются.
 
 ## Открытое и о чём помнить
-- 07.12.2026: заказаны 5 статей блога по шаблонам «Попадание в ответы ИИ» (~/.claude/znaniya/popadanie-v-otvety-ii/), сразу в бой. Ведёт новый чат по выжимке ~/.claude/vyzhimki/evolution-stati-ii-2026-12-07.md.
+- 07.12.2026: 5 статей блога по шаблонам «Попадание в ответы ИИ» готовы и в main: to-geely-v-minske, remont-vysokovoltnoy-batarei, proshivka-kitayskogo-avto, to-elektromobilya-i-gibrida, zapchasti-dlya-kitayskih-elektromobiley (proverka.py 25/25 у каждой, JSON-LD BlogPosting+FAQPage+BreadcrumbList, sitemap и /sitemap/). Темы – спрос Минска (то джили 439, прошивка geely 173, запчасти джили 213) + промты Semantica про ВВБ и ТО. Цен и сроков в статьях нет – их нет на сайте. На боевой не выложены: deploy.sh живёт на сервере, к которому у чата нет доступа – выкладку делает Артём или чат с доступом (`deploy.sh prod`). В блоге 11 статей.
 - Конструктор Zeekr 9X (`kartochki/`) на боевой сайт не выкладывается – решение закреплено в `deploy.sh`.
 - Заявки с копии на GitHub Pages уходят на старый сервис FirstVDS, не на боевой приёмник.
