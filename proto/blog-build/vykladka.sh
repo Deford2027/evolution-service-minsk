@@ -7,6 +7,7 @@ cd "$(dirname "$0")/../.."
 source ~/.config/hoster-by/dostup.env
 KEY=~/.ssh/hoster_by_ed25519
 ST=$(mktemp -d)
+chmod 755 "$ST"   # mktemp даёт 700, rsync -a переносит права на корень сайта → 403 на весь сайт (авария 10.12)
 for f in "$@"; do
   case "$f" in robots.txt|lead.php|admin/*|proto/*) echo "пропуск $f"; continue;; esac
   mkdir -p "$ST/$(dirname "$f")"
@@ -24,3 +25,6 @@ PY
 done
 rsync -az --stats -e "ssh -J claude-vps -i $KEY -o ConnectTimeout=30" "$ST/" "$SSH_LOGIN@$SSH_HOST:~/www/evolutioncarservice.com/" | grep -E "transferred|Total file size"
 rm -rf "$ST"
+code=$(ssh claude-vps "curl -s -o /dev/null -w %{http_code} https://evolutioncarservice.com/" 2>/dev/null)
+[ "$code" = 200 ] || { echo "ГЛАВНАЯ ОТВЕЧАЕТ $code – АВАРИЯ"; exit 1; }
+echo "главная 200"
