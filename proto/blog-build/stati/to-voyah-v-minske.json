@@ -1,0 +1,34 @@
+{
+ "title": "ТО Voyah в Минске: регламент Free и Dream",
+ "desc": "Регламент ТО Voyah Free и Dream для электромобиля и гибрида: фильтры, масло, тормозная жидкость, антифриз, свечи. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО Voyah",
+ "tag": "ТО",
+ "img": "blog-to-voyah.webp",
+ "alt": "Мастер обслуживает Voyah Dream на подъёмнике",
+ "cta": [
+  "Сделаем ТО Voyah по регламенту",
+  "Позвоните или оставьте заявку: сверим версию и пробег и назовём цену до начала."
+ ],
+ "links": [
+  [
+   "/services/maintenance/voyah/",
+   "ТО Voyah",
+   "Регламент по моделям"
+  ],
+  [
+   "/services/suspension/voyah/",
+   "Подвеска Voyah",
+   "Ступицы и амортизаторы"
+  ],
+  [
+   "/services/diagnostics/voyah/",
+   "Диагностика Voyah",
+   "Все блоки и генератор"
+  ]
+ ],
+ "rel": [
+  "to-gibrida-s-generatorom",
+  "to-elektromobilya-i-gibrida"
+ ],
+ "date": "2026-12-10"
+}

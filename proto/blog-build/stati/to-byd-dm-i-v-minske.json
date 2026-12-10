@@ -1,0 +1,34 @@
+{
+ "title": "ТО BYD DM-i в Минске: регламент Song Plus и Qin Plus",
+ "desc": "Регламент ТО BYD DM-i: масло и фильтры раз в 12 000 км, свечи, масло коробки EHS, антифриз. Что делаем на ТО Song Plus и Qin Plus. ТО от 350 руб.",
+ "crumb": "ТО BYD DM-i",
+ "tag": "ТО",
+ "img": "blog-to-byd-dmi.webp",
+ "alt": "Мастер заливает моторное масло в гибрид BYD Han DM-i",
+ "cta": [
+  "Сделаем ТО BYD по регламенту",
+  "Позвоните или оставьте заявку: сверим модель и пробег и назовём цену до начала."
+ ],
+ "links": [
+  [
+   "/services/maintenance/byd/",
+   "ТО BYD",
+   "Регламент по моделям"
+  ],
+  [
+   "/services/oil-change/",
+   "Замена масла",
+   "Двигатель и коробка EHS"
+  ],
+  [
+   "/services/diagnostics/byd/",
+   "Диагностика BYD",
+   "Все блоки и батарея"
+  ]
+ ],
+ "rel": [
+  "to-elektromobilya-i-gibrida",
+  "diagnostika-kitayskogo-gibrida"
+ ],
+ "date": "2026-12-10"
+}

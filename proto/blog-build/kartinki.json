@@ -1,0 +1,52 @@
+{
+ "blog-proverka-batarei": {
+  "ref": ".genimg/refs/zeekr-001.jpg",
+  "car": true,
+  "action": "The car stands on the shop floor; the mechanic kneels by the front wheel, a diagnostic scanner cable runs from the car to a rugged tablet in his hands showing a plain bar chart with no readable text."
+ },
+ "blog-oshibka-izolyacii": {
+  "ref": "img/works/why-diag.webp",
+  "car": false,
+  "action": "Under an electric car raised on a blue two-post lift, the mechanic in orange insulated dielectric gloves and safety glasses measures an orange high-voltage cable connector with a handheld insulation resistance tester."
+ },
+ "blog-ne-zaryazhaetsya": {
+  "ref": ".genimg/refs/voyah-free.jpg",
+  "car": true,
+  "action": "A charging cable is plugged into the car's charging port; the mechanic shines a small flashlight into the opened charging port flap and inspects it closely."
+ },
+ "blog-to-erev": {
+  "ref": ".genimg/refs/lixiang-l7.jpg",
+  "car": true,
+  "action": "The car is raised high on a blue two-post lift; the mechanic stands under the car and unscrews the engine oil filter, an oil drain container on wheels stands below."
+ },
+ "blog-pnevmopodveska": {
+  "ref": ".genimg/refs/lixiang-l9.jpg",
+  "car": true,
+  "action": "The car is raised on a blue two-post lift with the front wheel removed; the mechanic inspects the air suspension strut with its black rubber air spring in the wheel arch."
+ },
+ "blog-to-zeekr": {
+  "ref": ".genimg/refs/zeekr-x.jpg",
+  "car": true,
+  "action": "The car stands on a blue two-post lift raised to chest height with one front wheel removed; the mechanic checks the brake disc and caliper."
+ },
+ "blog-to-li-auto": {
+  "ref": ".genimg/refs/lixiang-l8.jpg",
+  "car": true,
+  "action": "The car stands with its bonnet open; the mechanic holds a rugged diagnostic tablet and looks at the engine bay."
+ },
+ "blog-to-voyah": {
+  "ref": ".genimg/refs/voyah-dream.jpg",
+  "car": true,
+  "action": "The car stands on a blue two-post lift raised to chest height; the mechanic inspects the underbody with a flashlight."
+ },
+ "blog-to-byd-dmi": {
+  "ref": ".genimg/refs/byd-han.jpg",
+  "car": true,
+  "action": "The car stands with its bonnet open; the mechanic pours fresh engine oil from a plain unlabeled bottle through a funnel into the engine."
+ },
+ "blog-rusifikaciya-zeekr": {
+  "ref": "img/works/r6-multimedia.webp",
+  "car": false,
+  "action": "Inside a modern premium electric car: a large floating central touchscreen shows plain colourful app tiles with no readable text; the mechanic sits in the passenger seat with a laptop on his knees connected to the car by a cable and works on it."
+ }
+}
