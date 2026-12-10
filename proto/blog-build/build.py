@@ -140,7 +140,8 @@ def build(slug, cards, css_v):
     h1, blocks, faq, toc, mins = parse(md)
     assert len(faq) == 6, f"{slug}: FAQ {len(faq)}, нужно 6"
     url = f"{SITE}/blog/{slug}/"
-    img_url = f"{SITE}/img/hero/{a['img']}"
+    ip = a["img"] if "/" in a["img"] else "hero/" + a["img"]   # путь от img/
+    img_url = f"{SITE}/img/{ip}"
     title, desc, d = a["title"], a["desc"], a["date"]
     e = lambda t: html.escape(t, quote=True)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -173,7 +174,7 @@ def build(slug, cards, css_v):
     put(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">')
     put(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{img_url}">')
     put(r'<img class="hero__img" src="[^"]*" width="1672" height="941" alt="[^"]*"',
-        f'<img class="hero__img" src="{P}/img/hero/{a["img"]}" width="1672" height="941" alt="{e(a["alt"])}"')
+        f'<img class="hero__img" src="{P}/img/{ip}" width="1672" height="941" alt="{e(a["alt"])}"')
     s = re.sub(r'(<p class="w-crumbs">.*?Блог</a> / )[^<]*(</p><h1>).*?(</h1>)',
                lambda m: m.group(1) + html.escape(a["crumb"], quote=False) + m.group(2) + inline(h1) + m.group(3), s, count=1, flags=re.S)
     put(r'<p class="bl-meta bl-meta--hero">.*?</p>',
@@ -189,7 +190,7 @@ def build(slug, cards, css_v):
     det = [f'<details{" open" if k == 0 else ""}><summary>{inline(q)}</summary><p>{inline(ans)}</p></details>' for k, (q, ans) in enumerate(faq)]
     faq_html = f'<div class="w-faq__cols"><div class="w-faq__col">{"".join(det[:3])}</div><div class="w-faq__col">{"".join(det[3:])}</div></div>'
     s = re.sub(r'<div class="w-faq__cols">.*?</div></div></div>(\n</section>)', lambda m: faq_html + "</div>" + m.group(1), s, count=1, flags=re.S)
-    cards[slug] = dict(tag=a["tag"], img="hero/" + a["img"], alt=e(a["alt"]), date=date_ru(d), min=str(mins),
+    cards[slug] = dict(tag=a["tag"], img=ip, alt=e(a["alt"]), date=date_ru(d), min=str(mins),
                        h1=html.escape(h1, quote=False), desc=e(desc))
     rel = "".join(rel_card(r, cards) for r in a["rel"])
     s = re.sub(r'(<div class="w-grid" style="--cols:2;--cols-m:1">).*?(</div></div>\n</section>)', lambda m: m.group(1) + rel + m.group(2), s, count=1, flags=re.S)
@@ -249,7 +250,7 @@ def main():
         a = json.loads((HERE / "stati" / f"{sl}.json").read_text(encoding="utf-8"))
         h1, _, _, _, mins = parse((HERE / "stati" / f"{sl}.md").read_text(encoding="utf-8"))
         e = lambda t: html.escape(t, quote=True)
-        cards[sl] = dict(tag=a["tag"], img="hero/" + a["img"], alt=e(a["alt"]), date=date_ru(a["date"]), min=str(mins),
+        cards[sl] = dict(tag=a["tag"], img=a["img"] if "/" in a["img"] else "hero/" + a["img"], alt=e(a["alt"]), date=date_ru(a["date"]), min=str(mins),
                          h1=html.escape(h1, quote=False), desc=e(a["desc"]))
     built =[build(sl, cards, css_v) for sl in slugs]
     update_index(built, cards)

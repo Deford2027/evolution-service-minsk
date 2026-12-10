@@ -1,0 +1,34 @@
+{
+ "title": "Ошибка батареи Li Auto в Минске: что делать",
+ "desc": "Ошибка батареи на Lixiang L6, L7, L8, L9: что проверяем, как связаны батарея и генератор, что с прошивкой 7.4. Диагностика от 900 руб.",
+ "crumb": "Ошибка батареи Li Auto",
+ "tag": "Батарея",
+ "img": "hero/brand-lixiang.webp",
+ "alt": "Гибрид Lixiang в техцентре Evolution Car Service",
+ "date": "2026-12-10",
+ "cta": [
+  "Проверим батарею Li Auto",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/high-voltage-battery/",
+   "Высоковольтная батарея",
+   "Диагностика и ремонт модулей"
+  ],
+  [
+   "/services/maintenance/lixiang/",
+   "ТО Lixiang",
+   "Регламент по моделям"
+  ],
+  [
+   "/services/diagnostics/lixiang/",
+   "Диагностика Lixiang",
+   "Все блоки"
+  ]
+ ],
+ "rel": [
+  "to-li-auto-v-minske",
+  "to-gibrida-s-generatorom"
+ ]
+}
