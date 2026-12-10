@@ -15,16 +15,16 @@
 - [в] gibrid-ne-perehodit-v-elektrorezhim | Гибрид не переходит в электрорежим | usluga | hero/diagnostika.webp | Диагностика
 
 ## Пачка 2 – гибриды и Zeekr
-- [ ] vyros-rashod-benzina-na-gibride | Вырос расход бензина | usluga | hero/oil-change.webp | Диагностика
-- [ ] shumit-dvigatel-generator | Шумит двигатель-генератор | usluga | hero/brand-voyah.webp | Диагностика
-- [ ] svechi-i-filtry-kitayskogo-gibrida | Свечи и фильтры гибрида | usluga | works/r5-to.webp | ТО
-- [ ] podgotovka-gibrida-k-zime | Гибрид к зиме | usluga | works/home-to.webp | Зима
-- [ ] plug-in-gibrid-ili-erev | PHEV или EREV: разница в ТО | usluga | hero/to-byd.webp | ТО
-- [ ] ohlazhdenie-dvigatelya-gibrida | Охлаждение двигателя гибрида | usluga | hero/remont.webp | Диагностика
-- [ ] zeekr-ogranichivaet-moshchnost | Zeekr ограничивает мощность | model Zeekr | hero/brand-zeekr.webp | Zeekr
-- [ ] tormoza-zeekr-001 | Тормоза Zeekr 001 | model Zeekr | hero/tormoza.webp | Zeekr
-- [ ] konditsioner-i-teplovoy-nasos-zeekr | Кондиционер и тепловой насос Zeekr | model Zeekr | hero/air-conditioning.webp | Zeekr
-- [ ] razval-shozhdenie-zeekr-001 | Развал-схождение Zeekr 001 | model Zeekr | hero/podveska.webp | Zeekr
+- [в] vyros-rashod-benzina-na-gibride | Вырос расход бензина | usluga | hero/oil-change.webp | Диагностика
+- [в] shumit-dvigatel-generator | Шумит двигатель-генератор | usluga | hero/brand-voyah.webp | Диагностика
+- [в] svechi-i-filtry-kitayskogo-gibrida | Свечи и фильтры гибрида | usluga | works/r5-to.webp | ТО
+- [в] podgotovka-gibrida-k-zime | Гибрид к зиме | usluga | works/home-to.webp | Зима
+- [в] plug-in-gibrid-ili-erev | PHEV или EREV: разница в ТО | usluga | hero/to-byd.webp | ТО
+- [в] ohlazhdenie-dvigatelya-gibrida | Охлаждение двигателя гибрида | usluga | hero/remont.webp | Диагностика
+- [в] zeekr-ogranichivaet-moshchnost | Zeekr ограничивает мощность | model Zeekr | hero/brand-zeekr.webp | Zeekr
+- [в] tormoza-zeekr-001 | Тормоза Zeekr 001 | model Zeekr | hero/tormoza.webp | Zeekr
+- [в] konditsioner-i-teplovoy-nasos-zeekr | Кондиционер и тепловой насос Zeekr | model Zeekr | hero/air-conditioning.webp | Zeekr
+- [в] razval-shozhdenie-zeekr-001 | Развал-схождение Zeekr 001 | model Zeekr | hero/podveska.webp | Zeekr
 
 ## Пачка 3 – Zeekr, Li Auto
 - [ ] otzyv-zeekr-001-batareya | Отзыв Zeekr 001 по батарее | model Zeekr | hero/model-zeekr-001.webp | Zeekr

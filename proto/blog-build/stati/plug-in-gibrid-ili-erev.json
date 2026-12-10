@@ -1,0 +1,34 @@
+{
+ "title": "PHEV или EREV: чем отличается ТО китайских гибридов",
+ "desc": "Чем ТО BYD DM-i отличается от ТО Li Auto, Voyah и Avatr с генератором: масло, коробка, свечи, тормозная жидкость. ТО от 350 руб., Минск.",
+ "crumb": "PHEV или EREV",
+ "tag": "ТО",
+ "img": "hero/to-byd.webp",
+ "alt": "ТО гибрида BYD в техцентре",
+ "date": "2026-12-10",
+ "cta": [
+  "Составим ТО под ваш тип гибрида",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/maintenance/byd/",
+   "ТО BYD",
+   "Регламент DM-i"
+  ],
+  [
+   "/services/maintenance/lixiang/",
+   "ТО Lixiang",
+   "Регламент Li Auto"
+  ],
+  [
+   "/services/maintenance/voyah/",
+   "ТО Voyah",
+   "Регламент Free и Dream"
+  ]
+ ],
+ "rel": [
+  "to-byd-dm-i-v-minske",
+  "to-gibrida-s-generatorom"
+ ]
+}
