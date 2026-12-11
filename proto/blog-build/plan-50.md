@@ -27,16 +27,16 @@
 - [в] razval-shozhdenie-zeekr-001 | Развал-схождение Zeekr 001 | model Zeekr | hero/podveska.webp | Zeekr
 
 ## Пачка 3 – Zeekr, Li Auto
-- [ ] otzyv-zeekr-001-batareya | Отзыв Zeekr 001 по батарее | model Zeekr | hero/model-zeekr-001.webp | Zeekr
-- [ ] stuk-podveski-zeekr-001 | Стук подвески Zeekr 001 | model Zeekr | hero/to-zeekr.webp | Zeekr
-- [ ] to-li-auto-l6 | ТО Li Auto L6 | model Li Auto | hero/model-lixiang-l6.webp | ТО
-- [ ] oshibka-generatora-lixiang | Ошибка генератора Lixiang | model Lixiang | hero/model-lixiang-l7.webp | Диагностика
-- [ ] tormoza-li-auto-l7 | Тормоза Li Auto L7 | model Li Auto | hero/to-lixiang.webp | ТО
-- [ ] konditsioner-lixiang-l7 | Кондиционер Lixiang L7 | model Lixiang | works/r3-podyemnik.webp | ТО
-- [ ] li-auto-zimoy | Li Auto зимой | model Li Auto | hero/model-lixiang-l9.webp | Зима
-- [ ] lixiang-s-probegom-pered-pokupkoy | Lixiang с пробегом перед покупкой | model Lixiang | hero/model-lixiang-l8.webp | Диагностика
-- [ ] proshivka-lixiang | Прошивка Lixiang | model Lixiang | hero/proshivka.webp | Прошивка
-- [ ] voyah-free-zimoy | Voyah Free зимой | model Voyah | hero/model-voyah-free.webp | Зима
+- [в] otzyv-zeekr-001-batareya | Отзыв Zeekr 001 по батарее | model Zeekr | hero/model-zeekr-001.webp | Zeekr
+- [в] stuk-podveski-zeekr-001 | Стук подвески Zeekr 001 | model Zeekr | hero/to-zeekr.webp | Zeekr
+- [в] to-li-auto-l6 | ТО Li Auto L6 | model Li Auto | hero/model-lixiang-l6.webp | ТО
+- [в] oshibka-generatora-lixiang | Ошибка генератора Lixiang | model Lixiang | hero/model-lixiang-l7.webp | Диагностика
+- [в] tormoza-li-auto-l7 | Тормоза Li Auto L7 | model Li Auto | hero/to-lixiang.webp | ТО
+- [в] konditsioner-lixiang-l7 | Кондиционер Lixiang L7 | model Lixiang | works/r3-podyemnik.webp | ТО
+- [в] li-auto-zimoy | Li Auto зимой | model Li Auto | hero/model-lixiang-l9.webp | Зима
+- [в] lixiang-s-probegom-pered-pokupkoy | Lixiang с пробегом перед покупкой | model Lixiang | hero/model-lixiang-l8.webp | Диагностика
+- [в] proshivka-lixiang | Прошивка Lixiang | model Lixiang | hero/proshivka.webp | Прошивка
+- [в] voyah-free-zimoy | Voyah Free зимой | model Voyah | hero/model-voyah-free.webp | Зима
 
 ## Пачка 4 – Voyah, BYD, Geely
 - [ ] stupichnye-podshipniki-voyah-free | Ступицы Voyah Free | model Voyah | hero/to-voyah.webp | Подвеска
