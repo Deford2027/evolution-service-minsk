@@ -1,0 +1,34 @@
+{
+ "title": "BYD Qin Plus ограничивает мощность в Минске: батарея и отзыв",
+ "desc": "BYD Qin Plus снижает мощность или пропадает электрорежим: проверяем батарею и сверяем VIN с отзывом 88 981 машины. Диагностика батареи от 900 руб.",
+ "crumb": "BYD Qin Plus ограничивает мощность",
+ "tag": "Батарея",
+ "img": "hero/model-byd-qin-plus.webp",
+ "alt": "BYD Qin Plus в техцентре",
+ "date": "2026-12-11",
+ "cta": [
+  "Найдём причину ограничения BYD",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/diagnostics/byd/",
+   "Диагностика BYD",
+   "все блоки"
+  ],
+  [
+   "/services/high-voltage-battery/",
+   "Высоковольтная батарея",
+   "диагностика и ремонт"
+  ],
+  [
+   "/services/maintenance/byd/",
+   "ТО BYD",
+   "регламент DM-i"
+  ]
+ ],
+ "rel": [
+  "batarei-catl-i-byd-blade",
+  "balansirovka-batarei-elektromobilya"
+ ]
+}

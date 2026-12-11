@@ -1,0 +1,34 @@
+{
+ "title": "ТО BYD Han в Минске: регламент EV и DM-i",
+ "desc": "ТО BYD Han EV и DM-i в Минске: регламент 20 000 км или год, масло редуктора раз в 40 000 км. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО BYD Han",
+ "tag": "ТО",
+ "img": "hero/model-byd-han.webp",
+ "alt": "BYD Han в техцентре",
+ "date": "2026-12-11",
+ "cta": [
+  "Запишитесь на ТО BYD Han",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/maintenance/byd/",
+   "ТО BYD",
+   "регламент по моделям"
+  ],
+  [
+   "/services/oil-change/",
+   "Замена масла",
+   "редуктор и двигатель DM-i"
+  ],
+  [
+   "/services/high-voltage-battery/",
+   "Высоковольтная батарея",
+   "если упал запас хода"
+  ]
+ ],
+ "rel": [
+  "to-byd-dm-i-v-minske",
+  "maslo-v-reduktore-elektromobilya"
+ ]
+}

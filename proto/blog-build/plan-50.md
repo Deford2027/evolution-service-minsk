@@ -39,16 +39,16 @@
 - [в] voyah-free-zimoy | Voyah Free зимой | model Voyah | hero/model-voyah-free.webp | Зима
 
 ## Пачка 4 – Voyah, BYD, Geely
-- [ ] stupichnye-podshipniki-voyah-free | Ступицы Voyah Free | model Voyah | hero/to-voyah.webp | Подвеска
-- [ ] tormoza-voyah-free | Тормоза Voyah Free | model Voyah | works/r4-mastera.webp | ТО
-- [ ] kalibrovka-kamery-voyah-free | Калибровка камеры Voyah Free | model Voyah | works/home-mastera.webp | Диагностика
-- [ ] voyah-s-probegom-pered-pokupkoy | Voyah с пробегом перед покупкой | model Voyah | hero/model-voyah-dream.webp | Диагностика
-- [ ] stoyki-stabilizatora-byd-song-plus | Стойки стабилизатора BYD Song Plus | model BYD | hero/model-byd-song-plus.webp | Подвеска
-- [ ] byd-qin-plus-ogranichenie-moshchnosti | BYD Qin Plus ограничивает мощность | model BYD | hero/model-byd-qin-plus.webp | Батарея
-- [ ] to-byd-han | ТО BYD Han EV и DM-i | model BYD | hero/model-byd-han.webp | ТО
-- [ ] to-byd-tang | ТО BYD Tang | model BYD | hero/model-byd-tang.webp | ТО
-- [ ] to-geely-monjaro | ТО Geely Monjaro | model Geely | hero/model-geely-monjaro.webp | ТО
-- [ ] obsluzhivanie-geely-galaxy-e5 | Обслуживание Geely Galaxy E5 | model Geely | hero/model-geely-galaxy-e5.webp | ТО
+- [в] stupichnye-podshipniki-voyah-free | Ступицы Voyah Free | model Voyah | hero/to-voyah.webp | Подвеска
+- [в] tormoza-voyah-free | Тормоза Voyah Free | model Voyah | works/r4-mastera.webp | ТО
+- [в] kalibrovka-kamery-voyah-free | Калибровка камеры Voyah Free | model Voyah | works/home-mastera.webp | Диагностика
+- [в] voyah-s-probegom-pered-pokupkoy | Voyah с пробегом перед покупкой | model Voyah | hero/model-voyah-dream.webp | Диагностика
+- [в] stoyki-stabilizatora-byd-song-plus | Стойки стабилизатора BYD Song Plus | model BYD | hero/model-byd-song-plus.webp | Подвеска
+- [в] byd-qin-plus-ogranichenie-moshchnosti | BYD Qin Plus ограничивает мощность | model BYD | hero/model-byd-qin-plus.webp | Батарея
+- [в] to-byd-han | ТО BYD Han EV и DM-i | model BYD | hero/model-byd-han.webp | ТО
+- [в] to-byd-tang | ТО BYD Tang | model BYD | hero/model-byd-tang.webp | ТО
+- [в] to-geely-monjaro | ТО Geely Monjaro | model Geely | hero/model-geely-monjaro.webp | ТО
+- [в] obsluzhivanie-geely-galaxy-e5 | Обслуживание Geely Galaxy E5 | model Geely | hero/model-geely-galaxy-e5.webp | ТО
 
 ## Пачка 5 – прочие марки и общие
 - [ ] obsluzhivanie-avatr | Обслуживание Avatr 07 и 11 | model Avatr | hero/model-avatr-11.webp | ТО

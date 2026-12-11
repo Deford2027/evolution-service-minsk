@@ -1,0 +1,34 @@
+{
+ "title": "ТО Geely Monjaro в Минске: что менять и что проверить",
+ "desc": "ТО Geely Monjaro в Минске: масло и фильтры, ступицы, задние амортизаторы и развальные болты. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО Geely Monjaro",
+ "tag": "ТО",
+ "img": "hero/model-geely-monjaro.webp",
+ "alt": "Geely Monjaro в техцентре",
+ "date": "2026-12-11",
+ "cta": [
+  "Запишитесь на ТО Geely Monjaro",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/maintenance/geely/",
+   "ТО Geely",
+   "регламент по моделям"
+  ],
+  [
+   "/services/suspension/",
+   "Ремонт подвески",
+   "если гудят ступицы или текут амортизаторы"
+  ],
+  [
+   "/services/russification/geely/",
+   "Русификация Geely",
+   "если машина из Китая на китайском"
+  ]
+ ],
+ "rel": [
+  "to-geely-v-minske",
+  "obsluzhivanie-geely-galaxy-e5"
+ ]
+}
