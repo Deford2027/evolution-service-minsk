@@ -1,0 +1,34 @@
+{
+ "title": "Обслуживание Deepal S07 в Минске: электромобиль и EREV",
+ "desc": "ТО Deepal S07 в Минске: электромобиль и EREV. Батарея, тормоза, масло генератора. Почему слабо тянет на низком заряде. От 350 руб.",
+ "crumb": "Обслуживание Deepal S07",
+ "tag": "ТО",
+ "img": "hero/model-deepal-s07.webp",
+ "alt": "Deepal S07 в техцентре",
+ "date": "2026-12-11",
+ "cta": [
+  "Запишитесь на ТО Deepal S07",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/maintenance/deepal/",
+   "ТО Deepal",
+   "регламент по моделям"
+  ],
+  [
+   "/services/diagnostics/deepal/",
+   "Диагностика Deepal",
+   "все блоки"
+  ],
+  [
+   "/services/high-voltage-battery/",
+   "Высоковольтная батарея",
+   "если батарея не держит заряд"
+  ]
+ ],
+ "rel": [
+  "to-gibrida-s-generatorom",
+  "plug-in-gibrid-ili-erev"
+ ]
+}

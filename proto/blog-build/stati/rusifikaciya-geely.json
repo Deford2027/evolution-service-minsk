@@ -1,0 +1,34 @@
+{
+ "title": "Русификация Geely в Минске: Monjaro, Galaxy и Atlas Pro",
+ "desc": "Русификация Geely Monjaro, Galaxy и Atlas Pro в Минске с резервной копией прошивки. Меню и приложения на русском, гарантия 12 месяцев.",
+ "crumb": "Русификация Geely",
+ "tag": "Русификация",
+ "img": "works/home-multimedia.webp",
+ "alt": "Мультимедиа китайского автомобиля",
+ "date": "2026-12-11",
+ "cta": [
+  "Переведём Geely на русский",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/russification/geely/",
+   "Русификация Geely",
+   "основная услуга"
+  ],
+  [
+   "/services/apps/",
+   "Установка приложений",
+   "навигация, музыка, видео"
+  ],
+  [
+   "/services/diagnostics/geely/",
+   "Диагностика Geely",
+   "если головное устройство сбоит"
+  ]
+ ],
+ "rel": [
+  "rusifikaciya-mashiny-iz-kitaya",
+  "to-geely-monjaro"
+ ]
+}

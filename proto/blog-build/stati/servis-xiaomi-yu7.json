@@ -1,0 +1,34 @@
+{
+ "title": "Сервис Xiaomi YU7 в Минске: ТО и диагностика",
+ "desc": "Где обслуживать Xiaomi YU7 в Минске: ТО, батарея, тормоза, пневмоподвеска, запчасти по VIN со склада в Китае. От 350 руб., гарантия 12 месяцев.",
+ "crumb": "Сервис Xiaomi YU7",
+ "tag": "ТО",
+ "img": "hero/model-xiaomi-yu7.webp",
+ "alt": "Xiaomi YU7 в техцентре",
+ "date": "2026-12-11",
+ "cta": [
+  "Запишитесь на сервис Xiaomi YU7",
+  "Позвоните или оставьте заявку: найдём причину и назовём цену до начала работ."
+ ],
+ "links": [
+  [
+   "/services/maintenance/xiaomi/",
+   "ТО Xiaomi",
+   "регламент YU7"
+  ],
+  [
+   "/services/diagnostics/xiaomi/",
+   "Диагностика Xiaomi",
+   "все блоки"
+  ],
+  [
+   "/services/suspension/",
+   "Ремонт подвески",
+   "если пневма садится"
+  ]
+ ],
+ "rel": [
+  "to-elektromobilya-i-gibrida",
+  "pnevmopodveska-kitayskogo-avto"
+ ]
+}

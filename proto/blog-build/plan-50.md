@@ -51,13 +51,13 @@
 - [в] obsluzhivanie-geely-galaxy-e5 | Обслуживание Geely Galaxy E5 | model Geely | hero/model-geely-galaxy-e5.webp | ТО
 
 ## Пачка 5 – прочие марки и общие
-- [ ] obsluzhivanie-avatr | Обслуживание Avatr 07 и 11 | model Avatr | hero/model-avatr-11.webp | ТО
-- [ ] obsluzhivanie-deepal-s07 | Обслуживание Deepal S07 | model Deepal | hero/model-deepal-s07.webp | ТО
-- [ ] servis-xiaomi-yu7 | Сервис Xiaomi YU7 | model Xiaomi | hero/model-xiaomi-yu7.webp | ТО
-- [ ] rusifikaciya-voyah | Русификация Voyah | model Voyah | hero/rusifikaciya.webp | Русификация
-- [ ] rusifikaciya-geely | Русификация Geely | model Geely | works/home-multimedia.webp | Русификация
-- [ ] srochnyy-remont-elektromobilya | Срочный ремонт электромобиля | usluga | works/r8-zal.webp | Диагностика
-- [ ] proverka-pered-dalney-poezdkoy | Проверка перед дальней поездкой | usluga | works/home-podyemnik.webp | ТО
-- [ ] tormoza-elektromobilya-rekuperaciya | Тормоза электромобиля и рекуперация | usluga | works/why-master.webp | ТО
-- [ ] sim-karta-v-kitayskom-avto | SIM-карта и интернет в китайском авто | usluga | hero/sim-internet.webp | Приложения
-- [ ] signalizaciya-pandora-elektromobil | Сигнализация Pandora на электромобиль | usluga | hero/pandora-alarm.webp | Приложения
+- [в] obsluzhivanie-avatr | Обслуживание Avatr 07 и 11 | model Avatr | hero/model-avatr-11.webp | ТО
+- [в] obsluzhivanie-deepal-s07 | Обслуживание Deepal S07 | model Deepal | hero/model-deepal-s07.webp | ТО
+- [в] servis-xiaomi-yu7 | Сервис Xiaomi YU7 | model Xiaomi | hero/model-xiaomi-yu7.webp | ТО
+- [в] rusifikaciya-voyah | Русификация Voyah | model Voyah | hero/rusifikaciya.webp | Русификация
+- [в] rusifikaciya-geely | Русификация Geely | model Geely | works/home-multimedia.webp | Русификация
+- [в] srochnyy-remont-elektromobilya | Срочный ремонт электромобиля | usluga | works/r8-zal.webp | Диагностика
+- [в] proverka-pered-dalney-poezdkoy | Проверка перед дальней поездкой | usluga | works/home-podyemnik.webp | ТО
+- [в] tormoza-elektromobilya-rekuperaciya | Тормоза электромобиля и рекуперация | usluga | works/why-master.webp | ТО
+- [в] sim-karta-v-kitayskom-avto | SIM-карта и интернет в китайском авто | usluga | hero/sim-internet.webp | Приложения
+- [в] signalizaciya-pandora-elektromobil | Сигнализация Pandora на электромобиль | usluga | hero/pandora-alarm.webp | Приложения
