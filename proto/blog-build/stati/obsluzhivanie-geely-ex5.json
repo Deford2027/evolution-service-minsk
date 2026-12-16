@@ -1,0 +1,22 @@
+{
+ "title": "ТО Geely EX5 в Минске: что проверить на 20 000 км",
+ "desc": "ТО Geely EX5 в Минске раз в 20 000 км или год: батарея, мотор, охлаждение, тормоза, подвеска, салонный фильтр. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО Geely EX5",
+ "tag": "ТО",
+ "img": "hero/model-geely-ex5.webp",
+ "alt": "Geely EX5 в техцентре",
+ "date": "2026-12-16",
+ "cta": [
+  "Запишитесь на ТО Geely EX5",
+  "Позвоните или оставьте заявку: назовём работы на ваш пробег и цену до начала."
+ ],
+ "links": [
+  ["/services/maintenance/geely/", "ТО Geely", "регламент по моделям"],
+  ["/brands/geely/ex5/", "Ремонт и ТО Geely EX5", "диагностика и ремонт модели"],
+  ["/services/brakes/", "Тормоза", "если диски в ржавчине"]
+ ],
+ "rel": [
+  "obsluzhivanie-geely-galaxy-e5",
+  "tormoza-elektromobilya-rekuperaciya"
+ ]
+}

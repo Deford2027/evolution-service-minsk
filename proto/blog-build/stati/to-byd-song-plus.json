@@ -1,0 +1,22 @@
+{
+ "title": "ТО BYD Song Plus в Минске: регламент DM-i и EV",
+ "desc": "ТО BYD Song Plus в Минске: у DM-i масло раз в 12 000 км, у EV ТО раз в 20 000 км. Проверка батареи, стоек стабилизатора, ошибок. ТО от 350 руб.",
+ "crumb": "ТО BYD Song Plus",
+ "tag": "ТО",
+ "img": "hero/model-byd-song-plus.webp",
+ "alt": "BYD Song Plus в техцентре",
+ "date": "2026-12-16",
+ "cta": [
+  "Запишитесь на ТО BYD Song Plus",
+  "Позвоните или оставьте заявку: назовём работы на ваш пробег и цену до начала."
+ ],
+ "links": [
+  ["/services/maintenance/byd/", "ТО BYD", "регламент по моделям"],
+  ["/brands/byd/song-plus/", "Ремонт и ТО BYD Song Plus", "диагностика и ремонт модели"],
+  ["/services/suspension/", "Ходовая и подвеска", "если стучат стойки"]
+ ],
+ "rel": [
+  "stoyki-stabilizatora-byd-song-plus",
+  "to-byd-dm-i-v-minske"
+ ]
+}

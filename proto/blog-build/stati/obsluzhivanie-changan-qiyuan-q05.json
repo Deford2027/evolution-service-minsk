@@ -1,0 +1,22 @@
+{
+ "title": "ТО Changan Qiyuan Q05 в Минске: гибрид или электромобиль",
+ "desc": "ТО Changan Qiyuan Q05 в Минске: у гибрида и электромобиля разный регламент. Батарея перед зимой, расходники по VIN. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО Changan Qiyuan Q05",
+ "tag": "ТО",
+ "img": "hero/model-changan-qiyuan-q05.webp",
+ "alt": "Changan Qiyuan Q05 в техцентре",
+ "date": "2026-12-15",
+ "cta": [
+  "Запишитесь на ТО Changan Qiyuan Q05",
+  "Позвоните или оставьте заявку: определим версию по VIN и назовём цену до начала."
+ ],
+ "links": [
+  ["/services/maintenance/changan/", "ТО Changan", "регламент по моделям"],
+  ["/brands/changan/qiyuan-q05/", "Ремонт и ТО Changan Qiyuan Q05", "диагностика и ремонт модели"],
+  ["/services/high-voltage-battery/", "Высоковольтная батарея", "если зимой упал запас хода"]
+ ],
+ "rel": [
+  "elektromobil-zimoy-v-minske",
+  "to-elektromobilya-i-gibrida"
+ ]
+}
