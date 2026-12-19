@@ -1,0 +1,22 @@
+{
+ "title": "ТО Dongfeng в Минске: BOX, VIGO и Aeolus Huge",
+ "desc": "ТО Dongfeng BOX, VIGO и Aeolus Huge в Минске: диагностика всех блоков, жидкости и фильтры по регламенту, отчёт с фото. ТО от 350 руб., гарантия 12 месяцев.",
+ "crumb": "ТО Dongfeng",
+ "tag": "ТО",
+ "img": "hero/to-dongfeng.webp",
+ "alt": "ТО Dongfeng в техцентре",
+ "date": "2026-12-18",
+ "cta": [
+  "Запишитесь на ТО Dongfeng",
+  "Позвоните или оставьте заявку: назовём работы на ваш пробег и цену до начала."
+ ],
+ "links": [
+  ["/services/maintenance/dongfeng/", "ТО Dongfeng", "регламент по моделям"],
+  ["/brands/dongfeng/", "Сервис Dongfeng", "BOX, VIGO и Aeolus Huge"],
+  ["/services/high-voltage-battery/", "Высоковольтная батарея", "если упал запас хода"]
+ ],
+ "rel": [
+  "to-elektromobilya-i-gibrida",
+  "zapchasti-dlya-kitayskih-elektromobiley"
+ ]
+}

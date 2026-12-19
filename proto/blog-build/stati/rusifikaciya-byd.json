@@ -1,0 +1,22 @@
+{
+ "title": "Русификация BYD в Минске: Song Plus, Qin Plus, Yuan Up и e2",
+ "desc": "Русификация BYD в Минске: 9 моделей, меню DiLink и приборы на русском, раскладка и приложения. Цена до начала работ, гарантия 12 месяцев.",
+ "crumb": "Русификация BYD",
+ "tag": "Русификация",
+ "img": "hero/rusifikaciya-byd.webp",
+ "alt": "Русификация мультимедиа BYD",
+ "date": "2026-12-17",
+ "cta": [
+  "Переведём BYD на русский",
+  "Позвоните или оставьте заявку: проверим прошивку и назовём цену до начала работ."
+ ],
+ "links": [
+  ["/services/russification/byd/", "Русификация BYD", "основная услуга"],
+  ["/services/apps/byd/", "Приложения BYD", "навигация, музыка, видео"],
+  ["/services/software-update/byd/", "Прошивка BYD", "обновить ПО и сохранить русский"]
+ ],
+ "rel": [
+  "rusifikaciya-mashiny-iz-kitaya",
+  "proshivka-kitayskogo-avto"
+ ]
+}
