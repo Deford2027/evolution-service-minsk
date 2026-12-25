@@ -293,7 +293,19 @@ def obnovit_spiski(batch):
             if f'href="{m.href}"' in s2: continue
             i = s2.rfind('</article>') + len('</article>')
             s2 = s2[:i] + f'<article class="w-card"><h3><a href="{m.href}">{E(m.full)}</a></h3><p>{T(m.tip)}</p></article>' + s2[i:]; n += 1
-        if n: f.write_text(t.replace(s, s2), encoding='utf8'); log.append(f'хаб {bs}: +{n}')
+        t2 = t.replace(s, s2)
+        # первый экран хаба: число моделей – по страницам, кнопки моделей – добрать до шести
+        k = len(list((ROOT / 'brands' / bs).glob('*/index.html')))
+        t2, kn = re.subn(r'(<p>Обслуживаем )\d+([ \xa0])модел[а-я]+', lambda x: f'{x.group(1)}{k}{x.group(2)}{plural(k)}', t2, count=1)
+        assert kn == 1, f'{f}: не найден счётчик моделей'
+        ch = re.search(r'<p class="w-chips">(.*?)</p>', t2, re.S)
+        if ch:
+            c = ch.group(1)
+            for m in [x for x in batch if x.bs == bs]:
+                if c.count('<a ') >= 6: break
+                if f'href="{m.href}"' not in c: c += f' <a href="{m.href}">{E(m.model)}</a>'
+            t2 = t2[:ch.start(1)] + c + t2[ch.end(1):]
+        if t2 != t: f.write_text(t2, encoding='utf8'); log.append(f'хаб {bs}: +{n}, моделей {k}')
     # 2. выбор марки и модели (одинаковый блок на /brands/ и в хабах)
     for f in [ROOT / 'brands/index.html']:  # на страницах услуг свой набор ссылок – их не трогаем
         t = f.read_text(encoding='utf8'); n = 0
