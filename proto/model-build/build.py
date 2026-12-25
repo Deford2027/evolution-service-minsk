@@ -67,6 +67,10 @@ class Model:
         self.ice = any(x in ('phev', 'erev', 'hev', 'mhev') for x in self.pt)
         self.pure = not self.ice or self.pt == ['erev']  # чистый электро или только с генератором – батарея в первом экране
         self.href = f'{PFX}/brands/{self.bs}/{self.slug}/'
+        # первый экран – только баннер ЭТОЙ модели (25.12.2026: стояло фото марки, у Zeekr 9X был 7X). Нет файла – не собираем.
+        # Готовые баннеры: ~/Downloads/Deford/gemini-hero/*/final/ и Google Диск «Deford Студия / Клиентская папка / Сервисы»
+        self.foto = f'model-{self.bs}-{self.slug}.webp'
+        assert (ROOT / 'img/hero' / self.foto).is_file(), f'нет баннера модели img/hero/{self.foto}'
         self.url = f'{SITE}/brands/{self.bs}/{self.slug}/'
         t = f'Ремонт и ТО {self.full} в Минске: цены, диагностика, запись'
         self.title = t if len(t) <= 62 else f'Ремонт и ТО {self.full} в Минске: цены'
@@ -167,10 +171,10 @@ def build(m, batch):
     if m.ice: li.append(T('<li><b>Замена масла</b> – в двигателе и редукторах, по регламенту производителя</li>'))
     li.append(T('<li><b>Запчасти</b> – напрямую из Китая, доставка под заказ</li>'))
     hero = ren(sec(main, 'Первый экран'))
-    hero = sub1(r'<img class="hero__img"[^>]*>', f'<img class="hero__img" src="../../../img/hero/brand-{m.bs}.webp" width="1920" height="1080" alt="сервис {E(m.brand)} в Минске" fetchpriority="high">', hero)
+    hero = sub1(r'<img class="hero__img"[^>]*>', f'<img class="hero__img" src="../../../img/hero/{m.foto}" width="1672" height="941" alt="{E(m.full)} в автосервисе" fetchpriority="high">', hero)
     hero = sub1(r'(<p class="w-crumbs">.*/ )[^/<]*(</p>)', lambda x: x.group(1) + E(m.model) + x.group(2), hero)
     hero = sub1(r'(</h1>).*?(<p class="w-trust")', lambda x: f'{x.group(1)}\n    \n    <p>{V(lead)}</p>\n    <ul>{"".join(li)}</ul>\n    \n    {x.group(2)}', hero)
-    hero = sub1(r'data-proof="[^"]*"', 'data-proof="фото марки до живого фото модели в техцентре; тип привода и батарея из паспорта модели, рейтинг"', hero)
+    hero = sub1(r'data-proof="[^"]*"', 'data-proof="баннер этой модели; тип привода и батарея из паспорта модели, рейтинг"', hero)
 
     # --- услуги
     usl = links(ren(sec(main, 'Услуги на модели')))
@@ -253,7 +257,7 @@ def build(m, batch):
     hd = sub1(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(m.title)}">', hd)
     hd = sub1(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(m.desc)}">', hd)
     hd = sub1(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{m.url}">', hd)
-    hd = sub1(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{SITE}/img/hero/brand-{m.bs}.webp">', hd)
+    hd = sub1(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{SITE}/img/hero/{m.foto}">', hd)
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', hd, re.S).group(1))
     for g in ld['@graph']:
         if g['@type'] == 'BreadcrumbList':
@@ -271,7 +275,7 @@ def build(m, batch):
     for bad in {s_full, s_short}:
         hit = re.search(r'(?<![\w/-])' + re.escape(bad) + r'(?![\w-])', chk)
         assert not hit, f'{m.bs}/{m.slug}: осталось имя образца «{bad}»: …{chk[max(0, hit.start() - 60):hit.end() + 40]}…'
-    assert 'Осенняя акция' not in new_main and 'model-' + m.bs not in new_main
+    assert 'Осенняя акция' not in new_main and m.foto in new_main and 'model-' + m.bs not in new_main.replace(m.foto, '') and f'brand-{m.bs}.webp' not in new_main
     out = ROOT / 'brands' / m.bs / m.slug / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding='utf8')
