@@ -212,7 +212,7 @@ def diag(s, parts):
     N = ' '+NAME[b] if b else ''
     u = f'{P}/services/{DI}/{b+"/" if b else ""}'
     bl = f'''<section class="w-block dg" data-n="7д" data-name="Диагностика авто" data-question="Как понять, что с машиной?" data-next="Что ещё важно?" data-proof="дилерское оборудование, цена до работ">
-  <div class="w-wrap"><div class="w-two"><div class="w-stack"><h2>Диагностика авто{N}</h2><p>{T(DG[key])}</p><p class="w-hint">{T('Дилерское оборудование. Цену назовём до начала работ.')}</p><div class="w-actions"><a class="btn btn--green w-btn" href="{u}">О диагностике{N}</a><a class="btn btn--line w-btn" href="#zapis">Записаться</a></div></div><img class="w-photo" src="{P}/img/diagnostika-avto.webp" width="1000" height="563" alt="Диагностика авто{N} на дилерском оборудовании в Минске" loading="lazy" data-zoom></div></div>
+  <div class="w-wrap"><div class="w-two"><div class="w-stack"><h2>Диагностика авто{N}</h2><p>{T(DG.get(key, DG["_"]))}</p><p class="w-hint">{T('Дилерское оборудование. Цену назовём до начала работ.')}</p><div class="w-actions"><a class="btn btn--green w-btn" href="{u}">О диагностике{N}</a><a class="btn btn--line w-btn" href="#zapis">Записаться</a></div></div><img class="w-photo" src="{P}/img/diagnostika-avto.webp" width="1000" height="563" alt="Диагностика авто{N} на дилерском оборудовании в Минске" loading="lazy" data-zoom></div></div>
 </section>
 '''
     m = re.search(r'<section\b[^>]*id="faq"', s) or re.search(r'<section\b[^>]*id="zapis"', s)
