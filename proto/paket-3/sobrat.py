@@ -20,6 +20,10 @@ CSS = ('<style id="mk-hub">.mk-hub .w-card p{margin:0}.mk-hub{display:grid;gap:2
        '.mk-last{grid-column:span var(--s)}@media (max-width:767px){.mk-hub .w-grid{grid-template-columns:1fr}.mk-last{grid-column:span var(--sm)}}'
        '@media (min-width:768px){.hero--in::after{background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.74) 38%,rgba(0,0,0,.12) 72%)}}</style>\n')
 e = html.escape
+def kadr(x): return (GEN / f'model-{x["foto"][4:]}.webp') if x['foto'].startswith('GEN:') else SRC / (x['foto'] + '.webp')
+# марка без своего кадра на сайт не едет: ни страницы, ни ссылок. Чужую машину не ставим. --bez-foto – только для пробы вёрстки
+NET = [] if '--bez-foto' in sys.argv else [x['slug'] for x in M if not kadr(x).is_file()]
+M = [x for x in M if x['slug'] not in NET]
 
 def sekc(name):
     m = re.search(r'<section class="[^"]*"[^>]*data-name="' + re.escape(name) + r'".*?</section>', OBR, re.S)
@@ -112,9 +116,8 @@ def stranica(x):
     assert 'ongfeng' not in telo, x['slug']
     t = t[:a] + telo + t[b:]
     # баннер
-    f = (GEN / f'model-{x["foto"][4:]}.webp') if x['foto'].startswith('GEN:') else SRC / (x['foto'] + '.webp')
-    if not f.is_file():
-        assert '--bez-foto' in sys.argv, f'нет кадра {f}'; f = SRC / (M[0]['foto'] + '.webp')
+    f = kadr(x)
+    if not f.is_file(): f = SRC / (M[0]['foto'] + '.webp')
     shutil.copyfile(f, R / 'img/hero' / img)
     d = B / x['slug']; d.mkdir(exist_ok=True); (d / 'index.html').write_text(t, encoding='utf-8')
     return title
@@ -127,15 +130,16 @@ t = re.sub(r'<section class="w-block" data-n="2а".*?</section>\n', '', t, flags
 def kart(x):
     ms = ', '.join(a for a, _, _ in x['modeli'][:3])
     return f'<article class="w-card"><h3><a href="{P}/brands/{x["slug"]}/">Сервис {e(x["name"])}</a></h3><p>{e(ms)}</p></article>'
+MIR3 = ', '.join([n for n in ('Tesla', 'BMW', 'Toyota', 'Volkswagen', 'Lexus') if n in {x['name'] for x in M}][:3])
 blok = ('<section class="w-block" data-n="2а" data-name="Другие марки" data-question="Моей марки нет в списке?" data-next="Как записаться?" data-proof="марки со ссылками">\n'
         '  <div class="w-wrap w-stack"><h2>Другие электромобили и гибриды из Китая</h2>' + karta([kart(x) for x in M if not x['mir']], 4) +
-        '</div>\n</section>\n<section class="w-block" data-n="2а" data-name="Мировые марки" data-question="А Tesla или Toyota из Китая берёте?" data-next="Как записаться?" data-proof="марки со ссылками">\n  <div class="w-wrap w-stack">'
-        '<h2>Tesla, BMW, Toyota и другие марки из Китая</h2><p>Мировые марки выпускают в Китае свои электромобили. Обслуживаем электрические и гибридные модели, бензиновые не берём.</p>' + karta([kart(x) for x in M if x['mir']], 4) + '</div>\n</section>\n')
+        '</div>\n</section>\n<section class="w-block" data-n="2а" data-name="Мировые марки" data-question="А мировые марки из Китая берёте?" data-next="Как записаться?" data-proof="марки со ссылками">\n  <div class="w-wrap w-stack">'
+        f'<h2>{MIR3} и другие марки из Китая</h2><p>Мировые марки выпускают в Китае свои электромобили. Обслуживаем электрические и гибридные модели, бензиновые не берём.</p>' + karta([kart(x) for x in M if x['mir']], 4) + '</div>\n</section>\n')
 t = re.sub(r'<style id="mk-last">.*?</style>\n', '', t).replace('</head>', '<style id="mk-last">.mk-last{grid-column:span var(--s)}@media (max-width:767px){.mk-last{grid-column:span var(--sm)}}</style>\n</head>', 1)
 i = t.index('data-name="Марки"'); i = t.index('</section>', i) + len('</section>\n')
 t = t[:i] + blok + t[i:]
 vsego = len([d for d in B.iterdir() if (d / 'index.html').is_file()])      # папок марок = хабов
-t, c = re.subn(r'Обслуживаем\s\d+\sмодел\w+\s\d+\sмар\w+|Обслуживаем электромобили и гибриды \d+ мар\w+', f'Обслуживаем электромобили и гибриды {vsego} марок', t); assert c, 'строка со счётом марок'
+t, c = re.subn(r'Обслуживаем\s\d+\sмодел\w+\s\d+\sмар\w+|Обслуживаем электромобили и гибриды \d+ мар\w+', f'Обслуживаем электромобили и гибриды {vsego} ' + ('марки' if vsego % 10 == 1 and vsego % 100 != 11 else 'марок'), t); assert c, 'строка со счётом марок'
 f.write_text(t, encoding='utf-8')
 
 # карта сайта для людей
@@ -157,3 +161,4 @@ for x in M:
         t = t.replace('</urlset>', f'  <url><loc>{u}</loc><lastmod>{den}</lastmod><priority>0.7</priority></url>\n</urlset>')
 f.write_text(t, encoding='utf-8')
 print(f'хабов {len(T)}, самый длинный title {max(map(len, T.values()))}')
+if NET: print('БЕЗ КАДРА, не собраны:', ', '.join(NET))
