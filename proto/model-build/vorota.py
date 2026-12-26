@@ -8,8 +8,8 @@
 Запуск: python3 -I proto/model-build/vorota.py [slug …]  – без аргументов проверяет все.
 Код 1, если хоть одна из названных страниц не прошла.
 """
-import html, pathlib, re, sys
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+import html, os, pathlib, re, sys
+ROOT = pathlib.Path(os.environ.get('KOREN') or pathlib.Path(__file__).resolve().parents[2])
 SH, MAX_SIM, MAX_NAME = 5, 0.80, 12
 
 def visible(t):

@@ -13,11 +13,12 @@
 Повторный запуск безопасен: страницы пересобираются, ссылки в хабах и картах не дублируются.
 После сборки: python3 -I proto/model-build/vorota.py <марка>/<slug> …
 """
-import html, json, pathlib, re, sys
+import html, json, os, pathlib, re, sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+# KOREN – собрать не в репо, а на снимке боевого (26.12.2026); префикс Pages и noindex берутся из самого корня
+ROOT = pathlib.Path(os.environ.get('KOREN') or pathlib.Path(__file__).resolve().parents[2])
 PASP = pathlib.Path.home() / 'Sites/evolution-service-minsk/data/pasporta/modeli'
-PFX = '/evolution-service-minsk'
+PFX = '/evolution-service-minsk' if 'href="/evolution-service-minsk/services/"' in (ROOT / 'index.html').read_text(encoding='utf8') else ''
 SITE = 'https://evolutioncarservice.com'
 SAMPLE = {'zeekr': '001', 'byd': 'han', 'faw': 'nat', 'deepal': 's07', 'voyah': 'dream', 'changan': 'qiyuan-q05',
           'geely': 'galaxy-starship-7', 'xiaomi': 'yu7', 'dongfeng': 'aeolus-huge', 'lixiang': 'l7'}
@@ -265,7 +266,7 @@ def build(m, batch):
         if g['@type'] == 'FAQPage':
             g['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]
     hd = sub1(r'(<script type="application/ld\+json">).*?(</script>)', lambda x: x.group(1) + json.dumps(ld, ensure_ascii=False) + x.group(2), hd)
-    assert 'noindex, nofollow' in hd  # в репо страница закрыта; строку снимает vykladka.sh при выкладке в бой
+    assert not PFX or 'noindex, nofollow' in hd  # в репо страница закрыта; строку снимает vykladka.sh при выкладке в бой
 
     page = hd + pre + new_main + post
     # --- самопроверка: имя образца осталось только в отзывах и в списке соседей
