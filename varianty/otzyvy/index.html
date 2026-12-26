@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Блок отзывов: три варианта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<style>
+body{background:var(--bg);padding-bottom:110px}
+.v{padding-top:72px}.v__n{display:block;font:500 15px/1.4 var(--font);color:var(--muted);border-top:1px solid #d3d7dc;padding-top:20px;margin-bottom:44px}
+.v__n b{color:var(--ink)}
+.oz *{box-sizing:border-box}.oz p,.oz h3{margin:0}
+.oz-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:36px}
+.oz-r{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4;color:var(--muted);text-decoration:none;white-space:nowrap}
+.oz-r b{font-size:30px;font-weight:500;letter-spacing:-.6px;color:var(--ink)}.oz-r u{text-underline-offset:3px;color:var(--green)}
+.st{display:block;width:104px;height:18px;flex:none;background:#e0a526;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z'/%3E%3C/svg%3E") 0 0/20.8px 18px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z'/%3E%3C/svg%3E") 0 0/20.8px 18px repeat-x}
+.kto{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4;color:var(--muted)}
+.kto i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font:500 16px/1 var(--font)}
+.kto b{display:block;font-weight:500;font-size:16px;color:var(--ink)}.kto a{color:inherit;text-underline-offset:3px}
+.oz img{display:block;width:100%;height:100%;object-fit:cover}
+/* А */
+.a{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.a article{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden}
+.a figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.a .b{display:flex;flex-direction:column;flex:1;gap:16px;padding:24px 28px 26px}
+.a h3{font:500 21px/1.25 var(--font);letter-spacing:-.3px}.a p{font-size:16px;line-height:1.55}
+.a .kto{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+/* Б */
+.bb{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.bb article{display:grid;grid-template-columns:43% 1fr;background:#fff;border-radius:var(--r);overflow:hidden;min-height:470px}
+.bb figure{margin:0;position:relative}.bb img{position:absolute;inset:0}
+.bb .b{display:flex;flex-direction:column;gap:18px;padding:34px 32px 30px}
+.bb h3{font:500 27px/1.18 var(--font);letter-spacing:-.6px}.bb p{font-size:16px;line-height:1.55}.bb .kto{margin-top:auto}
+/* В */
+.vv{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:1fr auto;gap:15px}
+.vv .big{grid-row:1/3;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:#071817;color:#fff}
+.vv .big .ph{position:relative;flex:1;min-height:360px}.vv .big img{position:absolute;inset:0;object-position:50% 60%}
+.vv .big .ph::after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,rgba(7,24,23,0),#071817)}
+.vv .big .b{display:grid;gap:16px;padding:10px 40px 38px}
+.vv .big h3{font:500 32px/1.16 var(--font);letter-spacing:-.8px;margin:0}.vv .big p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.86)}
+.vv .big .kto{color:rgba(255,255,255,.7);margin-top:6px}.vv .big .kto b{color:#fff}.vv .big .kto i{background:#fff;color:var(--green)}
+.vv .two{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden}
+.vv .two figure{position:relative;margin:0;height:230px;flex:none}.vv .two img{position:absolute;inset:0}.vv .two img{object-position:50% 45%}.vv .two .b{display:flex;flex-direction:column;flex:1;gap:14px;padding:24px 28px 26px}
+.vv .two h3{font:500 21px/1.25 var(--font);letter-spacing:-.3px}.vv .two p{font-size:16px;line-height:1.55}.vv .two .kto{margin-top:auto;padding-top:6px}
+.vv .rt{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center;background:var(--green);color:#fff;border-radius:var(--r);padding:22px 28px;text-decoration:none}
+.vv .rt b{grid-row:1/3;font:500 56px/1 var(--font);letter-spacing:-2px}.vv .rt span:last-child{font-size:15px;line-height:1.45;color:rgba(255,255,255,.84)}
+.vv .rt u{color:#fff;text-underline-offset:3px;white-space:nowrap}.kto a{white-space:nowrap}
+@media (max-width:767px){
+body{padding-bottom:60px}.v{padding-top:44px}.v__n{margin-bottom:28px}
+.oz-h{display:block;margin-bottom:22px}.oz-h .h2{font-size:32px;letter-spacing:-.9px;margin-bottom:14px}.oz-r{white-space:normal;font-size:14px;gap:10px}.oz-r b{font-size:26px}
+.a,.bb{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--gut));padding:0 var(--gut);scroll-padding-left:var(--gut);scrollbar-width:none}
+.a::-webkit-scrollbar,.bb::-webkit-scrollbar{display:none}.a article,.bb article{flex:0 0 86%;scroll-snap-align:start}
+.a .b{padding:20px 20px 22px}
+.bb article{display:flex;flex-direction:column;min-height:0}.bb figure{aspect-ratio:4/3;flex:none}.bb .b{flex:1;padding:22px 20px}.bb h3{font-size:23px}
+.vv{grid-template-columns:1fr;grid-template-rows:none;gap:12px}.vv .big{grid-row:auto}.vv .big .ph{flex:none;min-height:0;aspect-ratio:1.15}.vv .big img{object-position:50% 58%}.vv .big .b{padding:4px 20px 24px;gap:12px}.vv .big h3{font-size:25px;letter-spacing:-.5px}.vv .big p{font-size:16px}
+.vv .two .b{padding:20px 20px 22px}.vv .rt{padding:20px;gap:4px 16px}.vv .rt b{font-size:48px}
+}
+</style></head><body>
+<section class="v oz" id="a"><div class="wrap"><span class="v__n"><b>Вариант А.</b> Три карточки с фото одного размера. Так было нарисовано на странице Zeekr 9X</span><div class="oz-h"><h2 class="h2">Отзывы наших клиентов</h2><a class="oz-r" href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener"><b>5,0</b><span class="st" role="img" aria-label="5 из 5"></span><span>61 оценка и 50 отзывов<br><u>на Яндекс Картах</u></span></a></div><div class="a"><article><figure><img src="img/matskevich.webp" alt="Фото из отзыва Павла Мацкевича: машины в сервисе на Машерова"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про сервис без лишних услуг</h3><p>«Обслуживал машину в Evolution Car, всё прошло отлично: быстро, чётко, без навязывания лишних услуг. Ребята объясняют по-человечески, цены адекватные. Однозначно рекомендую. И машину буду покупать здесь 🤝»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Мацкевич</b>30 октября 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article><article><figure><img src="../../img/works/home-mastera.webp" alt="Мастера сервиса работают с машиной на подъёмнике"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про машину, которую привезли на эвакуаторе</h3><p>«Объездил кучу сервисов и уже смирился с тем, что машина будет кирпичом. Привезли на эвакуаторе к ребятам. Специалисты – профессионалы своего дела, оживили. Спасибо, рекомендую.»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Б.</b>13 июня 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article><article><figure><img src="img/andrey-e.webp" alt="Фото из отзыва Андрея Е.: Zeekr 001 в сервисе"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про Zeekr 001: купил и обслуживает здесь</h3><p>«Покупал Zeekr 001 в данной компании, здесь же и обслуживаю. Все четко как всегда. … Рекомендую! Отзывчивые ребята, делают больше чем ожидаешь!»</p><div class="kto"><i aria-hidden="true">А</i><div><b>Андрей Е.</b>20 августа 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article></div></div></section>
+<section class="v oz" id="b"><div class="wrap"><span class="v__n"><b>Вариант Б.</b> Два крупных отзыва, фото сбоку во всю высоту</span><div class="oz-h"><h2 class="h2">Отзывы наших клиентов</h2><a class="oz-r" href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener"><b>5,0</b><span class="st" role="img" aria-label="5 из 5"></span><span>61 оценка и 50 отзывов<br><u>на Яндекс Картах</u></span></a></div><div class="bb"><article><figure><img src="img/matskevich.webp" alt="Фото из отзыва Павла Мацкевича: машины в сервисе на Машерова"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про сервис без лишних услуг</h3><p>«Обслуживал машину в Evolution Car, всё прошло отлично: быстро, чётко, без навязывания лишних услуг. Ребята объясняют по-человечески, цены адекватные. Однозначно рекомендую. И машину буду покупать здесь 🤝»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Мацкевич</b>30 октября 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article><article><figure><img src="../../img/works/home-mastera.webp" alt="Мастера сервиса работают с машиной на подъёмнике"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про машину, которую привезли на эвакуаторе</h3><p>«Объездил кучу сервисов и уже смирился с тем, что машина будет кирпичом. Привезли на эвакуаторе к ребятам. Специалисты – профессионалы своего дела, оживили. Спасибо, рекомендую.»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Б.</b>13 июня 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article></div></div></section>
+<section class="v oz" id="v"><div class="wrap"><span class="v__n"><b>Вариант В.</b> Один главный отзыв на большом фото, второй рядом, оценка карт отдельно</span><div class="oz-h"><h2 class="h2">Отзывы наших клиентов</h2></div><div class="vv"><article class="big"><div class="ph"><img src="img/matskevich.webp" alt="Фото из отзыва Павла Мацкевича: машины в сервисе на Машерова"></div><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про сервис без лишних услуг</h3><p>«Обслуживал машину в Evolution Car, всё прошло отлично: быстро, чётко, без навязывания лишних услуг. Ребята объясняют по-человечески, цены адекватные. Однозначно рекомендую. И машину буду покупать здесь 🤝»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Мацкевич</b>30 октября 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article><article class="two"><figure><img src="../../img/works/home-mastera.webp" alt="Мастера сервиса работают с машиной на подъёмнике"></figure><div class="b"><span class="st" role="img" aria-label="5 из 5"></span><h3>Про машину, которую привезли на эвакуаторе</h3><p>«Объездил кучу сервисов и уже смирился с тем, что машина будет кирпичом. Привезли на эвакуаторе к ребятам. Специалисты – профессионалы своего дела, оживили. Спасибо, рекомендую.»</p><div class="kto"><i aria-hidden="true">П</i><div><b>Павел Б.</b>13 июня 2026 · <a href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></div></div></div></article><a class="rt" href="https://yandex.by/maps/org/evolution_car/132455069371/reviews/" target="_blank" rel="noopener"><b>5,0</b><span class="st" role="img" aria-label="5 из 5"></span><span>61 оценка и 50 отзывов <u>на Яндекс Картах</u></span></a></div></div></section>
+
+</body></html>
