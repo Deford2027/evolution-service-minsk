@@ -45,9 +45,13 @@ def download(url, path):
 def candidates(queries):
     seen, out = set(), []
     for q in queries:
-        d = get_json({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-                      "gsrsearch": q, "gsrlimit": 30, "prop": "imageinfo",
+        # «Category:…» – файлы категории: работает, когда поиск Commons перегружен
+        gde = ({"generator": "categorymembers", "gcmtitle": q, "gcmtype": "file", "gcmlimit": 50} if q.startswith("Category:")
+               else {"generator": "search", "gsrnamespace": 6, "gsrsearch": q, "gsrlimit": 30})
+        d = get_json({"action": "query", "format": "json", **gde, "prop": "imageinfo",
                       "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600})
+        if "error" in d:   # отказ сервиса – не «фото нет»
+            raise RuntimeError(d["error"].get("code"))
         pages = sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
         for p in pages:
             t = p["title"]

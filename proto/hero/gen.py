@@ -3,8 +3,8 @@
 
 Каждая цель генерируется Codex imagegen с реальным фото модели на входе
 (образец из cars.json, файл .genimg/refs/<brand>-<slug>.jpg). Результат
-проверяет отдельный вызов Codex-судьи: та же ли модель, нет ли значков,
-текста, пуст ли левый край, целы ли руки, европеец ли мастер. Провал –
+проверяет отдельный вызов Codex-судьи: та же ли модель, на месте ли логотип,
+нет ли текста, пуст ли левый край, целы ли руки, европеец ли мастер. Провал –
 новая попытка, не больше 3; после трёх – FAIL в журнал, файл на сайте не
 меняется.
 
@@ -159,14 +159,14 @@ def generate(ref, prompt, dst, cwd):
              "символ в символ, не перефразируй и не дополняй.\n\n=== НАЧАЛО ПРОМТА ===\n" + prompt +
              f"\n=== КОНЕЦ ПРОМТА ===\n\nСохрани результат как {dst}. API-ключи и scripts/image_gen.py не используй.")
     codex(["-s", "workspace-write", "-i", ref], instr, cwd, dst + ".log")
-    return os.path.exists(dst)
+    return os.path.exists(dst) and os.path.getsize(dst) > 100_000   # пустой файл – не кадр
 
 
 def judge(ref, img, model_name, mech, cwd):
     out = img + ".judge.txt"
     q = (f"Первое приложенное фото – реальный автомобиль {model_name} (образец). Второе – сгенерированная картинка для "
          "сайта автосервиса. Ты придирчивый эксперт по автомобилям. Владелец этой модели должен сразу узнать свою "
-         "машину; машина «в целом похожего класса» – это провал. Значки и номера на картинке намеренно убраны, это не "
+         "машину; машина «в целом похожего класса» – это провал. Номер на картинке намеренно пустой, это не "
          "отличие. Цвет и ракурс могут отличаться.\n"
          "Сравни по деталям, по каждой ответь true (совпадает с образцом) или false (другая форма/рисунок/положение):\n"
          " silhouette – силуэт и пропорции кузова, высота, длина капота, наклон крыши и задней стойки;\n"
@@ -177,13 +177,13 @@ def judge(ref, img, model_name, mech, cwd):
          " mirrors_handles – зеркала и ручки дверей.\n"
          "same_model – целое 0–10: 10 – все детали совпадают; не больше 6, если не совпадает силуэт или фары; "
          "не больше 7, если не совпадают две любые детали.\n"
-         "badges: есть ли на машине значки, эмблемы, логотипы (true/false).\n"
-         "text: есть ли где-либо читаемый текст, буквы, цифры, вывески, символы на номере (true/false).\n"
+         "logo_ok: родной логотип марки стоит на своём месте, как на образце, форма узнаваема и не искажена (true/false).\n"
+         "text: есть ли читаемый текст, буквы, цифры, вывески или символы на номере, НЕ считая родного логотипа и названия марки на кузове (true/false).\n"
          "left_empty: в левой трети кадра нет главной машины и людей (размытый дальний фон допустим) (true/false).\n"
          "hands_ok: руки людей анатомически верные; если людей нет – true.\n"
          "mechanic_european: если есть мастер – европейская (славянская) внешность, светлая кожа; если мастера нет – null.\n"
          'Ответь ОДНОЙ строкой JSON: {"silhouette": b, "headlights": b, "bumper": b, "windows": b, "wheels": b, '
-         '"mirrors_handles": b, "same_model": n, "badges": b, "text": b, "left_empty": b, "hands_ok": b, '
+         '"mirrors_handles": b, "same_model": n, "logo_ok": b, "text": b, "left_empty": b, "hands_ok": b, '
          '"mechanic_european": b|null, "notes": "<что не совпало, коротко>"}')
     codex(["-s", "read-only", "-i", ref, "-i", img], q, cwd, out, timeout=600, model="gpt-5.6-sol", effort="medium")
     txt = open(out).read() if os.path.exists(out) else ""
@@ -201,8 +201,8 @@ def judge(ref, img, model_name, mech, cwd):
     miss = [k for k in ("silhouette", "headlights", "bumper", "windows", "wheels", "mirrors_handles") if v.get(k) is not True]
     if any(k in miss for k in ("silhouette", "headlights")) or len(miss) > 1:
         bad.append("не совпало: " + ", ".join(miss))
-    if v.get("badges"):
-        bad.append("значки")
+    if v.get("logo_ok") is not True:      # логотип марки на машине – всегда (Артём 25.12.2026)
+        bad.append("логотип")
     if v.get("text"):
         bad.append("текст")
     if not v.get("left_empty"):
@@ -243,7 +243,12 @@ def run(target):
     open(os.path.join(cwd, "prompt.txt"), "w").write(prompt)
     for n in range(1, TRIES + 1):
         png = os.path.join(cwd, f"a{n}.png")
-        if not generate(ref, prompt, png, cwd):
+        for pauza in (90, 180, 300, 0):    # 429 – лимит запросов Codex, а не плохой кадр: ждём, попытку не тратим
+            est = generate(ref, prompt, png, cwd)
+            if est or not pauza or "429 Too Many" not in open(os.path.join(cwd, "codex.out")).read()[-1500:]:
+                break
+            time.sleep(pauza)
+        if not est:
             log(f"TRY {target} #{n}: Codex не сохранил картинку")
             continue
         v, bad = judge(ref, png, m["name"], mech, cwd)
