@@ -15,7 +15,8 @@ for f in N.rglob('*.html'):
     if re.search(r'content="noindex', t) and r.name != '404.html': e('noindex')
     if 'Осенняя акция' in t: e('осенняя акция')
     if 'body-repair' in t: e('кузовной')
-    if '—' in re.sub(r'<script.*?</script>', '', t, flags=re.S): e('длинное тире')
+    dl = lambda q: re.sub(r'<script.*?</script>', '', q, flags=re.S).count('—')
+    if dl(t) > (dl(old.read_text(encoding='utf-8')) if old.exists() else 0): e('длинное тире')      # в юридических текстах оно было до нас
     if '\x00' in t or 'undefined' in t.split('<main')[-1].split('</main>')[0]: e('мусор')
     for j in re.findall(r'<script type="application/(?:ld\+)?json"[^>]*>(.*?)</script>', t, re.S):
         try: json.loads(j)
