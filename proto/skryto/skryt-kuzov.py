@@ -17,6 +17,7 @@ def html(s):
     s=re.sub(r'<a href="'+P+r'">Кузовной ремонт</a>','',s)
     s=re.sub(r'"/services/body-repair(?:/\w+)?",|,"/services/body-repair(?:/\w+)?"','',s)
     s=s.replace(' – после удара или для кузовного ремонта.',' – для замены после удара.')
+    s=s.replace('Услуги <small>16</small>','Услуги <small>15</small>')
     s=s.replace('img/hero/body-repair.webp','img/hero/batareya.webp').replace('alt="Кузовной ремонт электромобиля в техцентре"','alt="Проверка высоковольтной батареи электромобиля в техцентре"')
     return s
 n=0
