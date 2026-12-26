@@ -65,7 +65,7 @@ def shagi(s):
     return z(r'(<b>Как бережём машину:</b> ).*?</p>', lambda m: m[1] + T(BER) + '</p>', s)
 t = blok(t, 'Как проходит', shagi)
 if 'data-name="Диагностика авто"' in t:
-    t = blok(t, 'Диагностика авто', lambda s: z(r'(<h2>.*?</h2><p>).*?(</p>)', lambda m: m[1] + T('Вместе со стеклом проверим и остальное: прочитаем ошибки во всех блоках и скажем, что чинить сейчас, а что подождёт.') + m[2], s))
+    t = blok(t, 'Диагностика авто', lambda s: z(r'(<h2>.*?</h2><p>).*?(</p>)', lambda m: m[1] + T('За один заезд со стеклом можно проверить и остальное: прочитаем ошибки во всех блоках и скажем, что чинить сейчас, а что подождёт.') + m[2], s))
 def faq(s):
     k = [f'<details{" open" if i == 0 else ""}><summary>{T(q)}</summary><p>{T(a)}</p></details>' for i, (q, a) in enumerate(FAQ)]
     return z(r'<h2>.*?</h2><div class="w-faq__cols">.*</div></div></div>', '<h2>Вопросы о замене лобового стекла</h2><div class="w-faq__cols"><div class="w-faq__col">' + ''.join(k[:3]) + '</div><div class="w-faq__col">' + ''.join(k[3:]) + '</div></div></div>', s)
