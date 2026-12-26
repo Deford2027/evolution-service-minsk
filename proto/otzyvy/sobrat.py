@@ -56,10 +56,9 @@ for f in sorted(K.rglob('*.html')):
     if re.match(r'(proto|varianty|otchety|kartochki|admin)/', r): continue
     a = t = f.read_text(encoding='utf-8'); pre = '/evolution-service-minsk' if '/evolution-service-minsk/' in t else ''
     t, n = re.subn(r'(<section[^>]*data-name="Текстовые отзывы"[^>]*>\s*<div class="(?:w-wrap|wrap)">).*?(\s*</section>)', lambda m: m[1] + blok(pre) + m[2], t, flags=re.S); nb += n
-    t = t.replace('164 оценки и 63 отзыва', f'{OC[1]} и {OC[2]}').replace('63 отзыва', OC[2]).replace(STAR, Y)
+    SP = r'(?:\s|&nbsp;)'; t = re.sub(rf'(?<!\d)164{SP}оценки', OC[1], t); t = re.sub(rf'(?<!\d)63{SP}отзыва', OC[2], t).replace(STAR, Y)
     t = re.sub(r'(style\.css\?v=)[0-9a-f]+', r'\g<1>' + v, t)
     if t != a: f.write_text(t, encoding='utf-8'); no += 1
-    for x in ('125002622708', '63 отзыва', '164 оцен'):
-        assert x not in t, (r, x)
+    assert not re.search(r'125002622708|(?<!\d)(63|164)(\s|&nbsp;)(отзыв|оцен)', t), r
     assert n <= 1, r
 print(f'отзывы А2: блоков {nb}, страниц изменено {no}, стиль {v}')
