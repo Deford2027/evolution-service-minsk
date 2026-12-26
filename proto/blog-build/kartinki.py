@@ -16,7 +16,8 @@ MECH = gen.MECHANIC.format(look=gen.LOOKS[0])
 HANDS = "Hands must be anatomically correct with exactly five fingers, no deformed or extra fingers. "
 LEFT = ("Composition: the LEFT third of the frame is deliberately empty, darker and uncluttered, showing only the shop "
         "floor and distant blurred background, so that text can be overlaid there. The main subject is on the right side.")
-NOTEXT = "Strictly no text, no lettering, no numbers, no signage, no brand names, no logos anywhere in the image. No watermark."
+NOTEXT = ("Cars keep their native brand emblems in their native place, crisp and undistorted. License plates are blank. "
+          "No other text, lettering, numbers or signage anywhere in the image. No watermark.")  # логотип марки остаётся всегда (Артём 26.12.2026)
 
 
 def gen_scene(ref, prompt, dst, cwd):

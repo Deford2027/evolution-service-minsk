@@ -242,7 +242,7 @@ The mechanic is a white European man of Eastern European appearance with fair sk
 
 Composition: the LEFT third of the frame is deliberately empty, darker and uncluttered, showing only the shop floor and distant blurred background, so that text can be overlaid there. The car and the mechanic are clearly on the right side of the frame.
 
-Strictly no text, no lettering, no numbers, no signage, no brand names, no manufacturer badges, no logos anywhere in the image. No license plate characters. Hands must be anatomically correct with exactly five fingers, no deformed or extra fingers. No watermark.
+Cars keep their native brand emblems in their native place, crisp and undistorted. No other text, lettering, numbers or signage anywhere in the image. No license plate characters. Hands must be anatomically correct with exactly five fingers, no deformed or extra fingers. No watermark.
 === КОНЕЦ ПРОМТА ===
 
 Сохрани результат как \$DIR/\$name.png. API-ключи и scripts/image_gen.py не используй. Затем приведи точную строку, которую передал в imagegen." < /dev/null > "$name.out" 2>&1

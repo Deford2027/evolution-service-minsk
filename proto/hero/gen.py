@@ -44,9 +44,10 @@ COMPOSITION = (
     "and does not reach into the left third."
 )
 CLEAN = (
-    "Remove all badges, emblems and logos from the car, leaving clean body surfaces in their place. The wheel centre "
-    "caps are plain and smooth with no emblem. The license plate "
-    "area is blank with no characters. Strictly no text, no lettering, no numbers, no signage, no brand names anywhere "
+    # логотип марки на машине остаётся ВСЕГДА (Артём 25–26.12.2026); закрываем только номер
+    "KEEP the native brand emblem of the car and the wheel centre caps exactly as in the reference photo: same shape, "
+    "same place, same size, crisp and undistorted. The license plate "
+    "area is blank with no characters. No other text, lettering, numbers or signage anywhere "
     "in the image. {hands}No watermark."
 )
 MECHANIC = (
