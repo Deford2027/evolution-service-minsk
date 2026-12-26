@@ -96,7 +96,7 @@ def zapis(t, h, btn, podg):
     z = kusok(t, 'Форма и контакт')
     z = re.sub(r'<h2>.*?</h2>', f'<h2>{h}</h2>', z, count=1)
     z = re.sub(r'(id="zap-send"[^>]*>).*?(</button>)', lambda m: m[1]+btn+m[2], z)
-    return re.sub(r'Что подготовить:.*?</p>', f'Что подготовить: {podg}</p>', z)
+    return re.sub(r'Что\sподготовить:.*?</p>', f'Что\xa0подготовить: {podg}</p>', z)
 
 KR = f'<a href="{P}/">Главная</a> / <a href="{P}/services/">Услуги</a> / '
 LD0 = [('Главная', '/'), ('Ремонт и обслуживание электромобилей и гибридов', '/services/')]
@@ -230,7 +230,7 @@ for f in sorted(R.rglob('*.html')):
     s = menu(s, '/'.join(q)); s = re.sub(r'(app\.js\?v=)\w+', lambda m: m[1]+ver, s)
     if q == ('index.html',): s = glavnaya(s)
     if q == ('services', 'index.html'): s = hab(s)
-    if q[0] == 'brands' and len(q) == 3: s = marka(s, q[1])
+    if q[0] == 'brands' and len(q) == 3 and q[1] in NAME: s = marka(s, q[1])
     if q[0] == 'brands' and len(q) == 4: s = model(s, q[1], q[2])
     if q[0] == 'blog' and len(q) == 3: s = blog(s, q[1])
     if q[0] == 'services' and len(q) > 3 and q[1] != ed and 'Другие услуги для' in s:

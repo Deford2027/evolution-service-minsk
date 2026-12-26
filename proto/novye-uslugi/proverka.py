@@ -30,7 +30,8 @@ for f in R.rglob('*.html'):
     if 'class="mg-row"' in s:
         for k in (f'data-pane="s-{ed}"', f'id="s-{ed}"', f'data-pane="s-{pp}"', f'id="s-{pp}"'):
             if s.count(k) != 1: bad.append(f'{n}: меню {k} – {s.count(k)}')
-        if 'Услуги <small>17</small>' not in s: bad.append(f'{n}: счётчик услуг')
+        c = re.search(r'Услуги <small>(\d+)</small>', s); r = len(set(re.findall(r'<a class="mg-row[^"]*"[^>]*data-pane="(s-[^"]+)"', s)))
+        if not c or int(c[1]) != r or r < 17: bad.append(f'{n}: счётчик услуг {c and c[1]}, пунктов в меню {r}')
         ft = s[s.index('<footer'):]
         for k in (ed, pp):
             if ft.count(f'/services/{k}/"') != 1: bad.append(f'{n}: подвал {k}')
