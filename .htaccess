@@ -44,6 +44,9 @@ RewriteRule ^invite/?$ https://%{HTTP_HOST}/about/ [R=301,L]
 RewriteRule ^franchise/?$ https://%{HTTP_HOST}/about/ [R=301,L]
 RewriteRule ^thanks/?$ https://%{HTTP_HOST}/ [R=301,L]
 
+# Кузовной ремонт скрыт (26.12.2026): хаб и 11 марок → список услуг. Вернуть – убрать строку и поднять proto/skryto/body-repair.
+RewriteRule ^services/body-repair(/.*)?$ https://%{HTTP_HOST}/services/ [R=301,L]
+
 # Кэш статики
 <IfModule mod_expires.c>
   ExpiresActive On
