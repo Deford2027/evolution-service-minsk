@@ -5,7 +5,7 @@
 Новый отзыв: поправить R и OC, фото в proto/otzyvy/img (номера закрыты, логотип на месте), запустить снова. После генерации страниц из старых образцов – тоже."""
 import hashlib, pathlib, re, shutil, sys
 T = pathlib.Path(__file__).resolve().parent; K = pathlib.Path(sys.argv[1]).resolve()
-OC = ('5,0', '61 оценка', '50 отзывов')            # снято с карточки 26.12.2026
+OC = ('5,0', '61 оценка', '50 отзывов'); OCD = '61 оценке'            # снято с карточки 26.12.2026
 Y = 'https://yandex.by/maps/org/evolution_car/132455069371/reviews/'; STAR = 'https://yandex.by/maps/org/evolution_car_service/125002622708/reviews/'
 R = [('Павел Мацкевич', '30 октября 2026', 'avvfk52p6v9b0tj4amhnauybuc', 'Про сервис без лишних услуг',
       'Обслуживал машину в Evolution Car, всё прошло отлично: быстро, чётко, без навязывания лишних услуг. Ребята объясняют по-человечески, цены адекватные. Однозначно рекомендую. И машину буду покупать здесь&nbsp;🤝',
@@ -56,7 +56,7 @@ for f in sorted(K.rglob('*.html')):
     if re.match(r'(proto|varianty|otchety|kartochki|admin)/', r): continue
     a = t = f.read_text(encoding='utf-8'); pre = '/evolution-service-minsk' if '/evolution-service-minsk/' in t else ''
     t, n = re.subn(r'(<section[^>]*data-name="Текстовые отзывы"[^>]*>\s*<div class="(?:w-wrap|wrap)">).*?(\s*</section>)', lambda m: m[1] + blok(pre) + m[2], t, flags=re.S); nb += n
-    SP = r'(?:\s|&nbsp;)'; t = re.sub(rf'(?<!\d)164{SP}оценки', OC[1], t); t = re.sub(rf'(?<!\d)63{SP}отзыва', OC[2], t).replace(STAR, Y)
+    SP = r'(?:\s|&nbsp;)'; t = re.sub(rf'(?<!\d)164{SP}оценки', OC[1], t); t = re.sub(rf'(?<!\d)164{SP}оценкам', OCD, t); t = re.sub(rf'(?<!\d)63{SP}отзыва', OC[2], t).replace(STAR, Y)
     t = re.sub(r'(style\.css\?v=)[0-9a-f]+', r'\g<1>' + v, t)
     if t != a: f.write_text(t, encoding='utf-8'); no += 1
     assert not re.search(r'125002622708|(?<!\d)(63|164)(\s|&nbsp;)(отзыв|оцен)', t), r
