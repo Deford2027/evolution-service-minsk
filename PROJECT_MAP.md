@@ -2,7 +2,7 @@
 
 ## Страницы (папки с `index.html`)
 - `index.html` – главная; `about`, `contacts`, `prices`, `works`, `kak-proehat`, `privacy-policy`, `terms-of-use`, `404.html`.
-- `services/` – 17 услуг: `maintenance`, `oil-change`, `diagnostics`, `repair`, `body-repair`, `brakes`, `suspension`, `air-conditioning`, `high-voltage-battery`, `software-update`, `russification`, `apps`, `sim-internet`, `pandora-alarm`, `parts`, `master-account` + `index.html`.
+- `services/` – 17 услуг: `maintenance`, `oil-change`, `diagnostics`, `pre-purchase-inspection`, `repair`, `electric-drive`, `brakes`, `suspension`, `air-conditioning`, `high-voltage-battery`, `software-update`, `russification`, `apps`, `sim-internet`, `pandora-alarm`, `parts`, `master-account` + `index.html`.
 - `brands/` – 12 страниц марок. `blog/` – 8 записей. `sitemap/` – карта сайта.
 
 ## Скрипты и стили в корне
