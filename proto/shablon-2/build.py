@@ -39,7 +39,7 @@ def ul(items, cls=''):
 def table(rows, head):
     more = '' if len(rows) < 9 else f'<button class="btn btn--line w-more" type="button" onclick="this.previousElementSibling.classList.add(\'open\');this.remove()">Показать всё ({len(rows)})</button>'
     th = '<tr>' + ''.join(f'<th>{e(x)}</th>' for x in head) + '</tr>'
-    return f'<div class="w-table-wrap{" w-fold" if more else ""}"><table class="w-table">{th}' + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in r) + '</tr>' for r in rows) + f'</table></div>{more}'
+    return f'<div class="w-table-wrap{" w-fold" if more else ""}"><table class="w-table{" w-table--3" if len(head) > 2 else ""}">{th}' + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in r) + '</tr>' for r in rows) + f'</table></div>{more}'
 
 def sec(name, q, body, id_='', cls='', extra=''):
     return f'<section class="w-block{cls}"' + (f' id="{id_}"' if id_ else '') + f' data-name="{e(name)}" data-question="{e(q)}"{extra}>\n  <div class="w-wrap w-stack">{body}</div>\n</section>'
@@ -106,6 +106,8 @@ for prop in ('name="description"', 'property="og:description"'):
     page = sub1(r'(?<=<meta ' + prop + r' content=")[^"]*', e(d['description']), page)
 page = page.replace('../../../', '../../')
 assert 'name="robots" content="noindex' in page
+import hashlib  # версия стилей – по живому файлу, чтобы браузер не держал старый
+page = re.sub(r'stranicy\.css\?v=[0-9a-f]+', 'stranicy.css?v=' + hashlib.md5((ROOT / 'stranicy.css').read_bytes()).hexdigest()[:8], page)
 f = ROOT / f'varianty/{key}/index.html'
 f.parent.mkdir(exist_ok=True); f.write_text(page, encoding='utf8')
 print(f, len(page))
