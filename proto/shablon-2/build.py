@@ -8,6 +8,11 @@
 """
 import html, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+if len(sys.argv) != 2:  # без аргумента – все модели, у которых есть данные
+    import subprocess
+    ks = sorted(f.stem for f in (ROOT / 'proto/shablon-2').glob('*.json'))
+    bad = [k for k in ks if subprocess.run([sys.executable, '-I', __file__, k], stdout=subprocess.DEVNULL).returncode]
+    print('собрано', len(ks) - len(bad), 'не собрано', bad); sys.exit(bool(bad))
 key = sys.argv[1]
 d = json.loads((ROOT / f'proto/shablon-2/{key}.json').read_text(encoding='utf8'))
 src = (ROOT / f'brands/{d["brand"]}/{d["slug"]}/index.html').read_text(encoding='utf8')
@@ -56,10 +61,10 @@ g = d['diag']
 diag = sec('Диагностика', 'Как понять, что с машиной?', top(g) + f'<div class="w-two"><div class="w-stack">{ul(g["li"])}<p>{e(g["p"])}</p></div>{form}</div>', 'diagnostika')
 
 t = d['to']
-to = sec('Регламент ТО', 'Когда мне на ТО и что будут менять?', top(t) + table(t['rows'], ['Пробег или срок', 'Что меняем']) + '<div class="w-actions"><a class="btn btn--line w-btn ghost" href="#zapis">Узнать, что менять на моём пробеге</a></div>', 'reglament')
+to = sec('Регламент ТО', 'Когда мне на ТО и что будут менять?', top(t) + table(t['rows'], t.get('head') or ['Пробег или срок', 'Что меняем']) + '<div class="w-actions"><a class="btn btn--line w-btn ghost" href="#zapis">Узнать, что менять на моём пробеге</a></div>', 'reglament')
 
-z = d['zhidkosti']
-zh = sec('Жидкости', 'Какое масло и сколько его нужно?', top(z) + table(z['rows'], ['Узел', 'Допуск', 'Объём']) + f'<p>{e(z["note"])}</p>', 'zhidkosti')
+z = d.get('zhidkosti')
+zh = '' if not z else sec('Жидкости', 'Какое масло и сколько его нужно?', top(z) + table(z['rows'], ['Узел', 'Допуск', 'Объём']) + (f'<p>{e(z["note"])}</p>' if z.get('note') else ''), 'zhidkosti')
 
 # услуги: частые для модели – карточками, остальные – ссылками
 u = d['uslugi']
@@ -69,15 +74,15 @@ rest = ''.join(f'<a href="{h}">{n}</a>' for n, h in old.items() if n not in dict
 usl = sec('Услуги на модели', f'Что именно делаете на {N}?', top(u) + f'<div class="w-grid" style="--cols:4;--cols-m:2">{cards}</div><div class="w-links">{rest}</div>', 'uslugi', extra=' data-mob="lenta"')
 
 v = d['versii']
-ver = sec('Особенности модели', 'Чем моя версия отличается?', top(v) + table(v['rows'], v['head']) + ul(v['li']))
+ver = sec('Особенности модели', 'Чем моя версия отличается?', top(v) + (table(v['rows'], v['head']) if v.get('rows') else '') + ul(v['li']))
 
 n = len(d['faq']); half = (n + 1) // 2
 qa = [f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in d['faq']]
 faq = sub1(r'<div class="w-faq__cols">.*(?=</div>\s*</section>)', f'<div class="w-faq__cols"><div class="w-faq__col">{"".join(qa[:half])}</div><div class="w-faq__col">{"".join(qa[half:])}</div></div>', secs['FAQ'])
 
-out = [hero, slabye, cta(d['cta'][0], 'Проверить редуктор', '#zapis'), diag, to, zh, cta(d['cta'][1], 'Узнать цену ТО', '#zapis'), usl, ver,
+out = [hero, slabye, cta(*d['cta'][0], '#zapis'), diag, to, zh, cta(*d['cta'][1], '#zapis'), usl, ver,
        secs['Почему сюда'], secs['Живые фото работ'], secs['Текстовые отзывы'], faq, secs['Форма и контакт'], secs['Перелинковка']]
-out = [re.sub(r' data-(?:n|next|proof)="[^"]*"', '', x) for x in out]
+out = [re.sub(r' data-(?:n|next|proof)="[^"]*"', '', x) for x in out if x]
 
 def ld(m):
     j = json.loads(m[1])

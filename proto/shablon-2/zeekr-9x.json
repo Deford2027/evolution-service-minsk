@@ -222,16 +222,16 @@
   ]
  ],
  "cta": [
-  "Не уверены, цел ли задний редуктор? Поднимем машину и покажем вам корпус.",
-  "Скоро ТО? Скажите пробег – назовём список работ и цену."
+  [
+   "Не уверены, цел ли задний редуктор? Поднимем машину и покажем вам корпус.",
+   "Проверить редуктор"
+  ],
+  [
+   "Скоро ТО? Скажите пробег – назовём список работ и цену.",
+   "Узнать цену ТО"
+  ]
  ],
  "istochniki": {
-  "редуктор": [
-   "https://rg.ru/2026/01/22/grozit-stat-nedvizhimostiu-pochemu-zeekr-9x-v-rf-lomaiutsia-i-skolko-stoit-remont.html",
-   "https://www.autonews.ru/news/697a01949a7947158a411fa3",
-   "https://m.kolesa.kz/content/news/treshhiny-v-zadnem-reduktore-massovaya-problema-zeekr-9x/",
-   "https://zeekr-info.com/9x/rear-reducer"
-  ],
   "интервалы (не официальные, сверить с мастером)": [
    "https://li-auto.com/news/reglament-obsluzhivaniya-to-dlya-avtomobiley-zeekr-9x-/",
    "https://kitajcar.ru/zeekr/zeekr-9x/oil/"
@@ -240,10 +240,27 @@
    "https://zeekr-info.com/9x/maintenance",
    "https://podbor.ravenol.ru/1-cars/763-zeekr/202239-9X/"
   ],
-  "пороги": [
-   "https://zeekr-info.com/9x/maintenance",
-   "статья сервиса Zevs о ТО Zeekr 9X (снимок nx/zevs): выдвижные пороги отказывают из-за влаги в моторчиках"
-  ]
+  "слабые места": {
+   "Красные или розовые пятна под задней осью": [
+    "https://rg.ru/2026/01/22/grozit-stat-nedvizhimostiu-pochemu-zeekr-9x-v-rf-lomaiutsia-i-skolko-stoit-remont.html",
+    "https://www.autonews.ru/news/697a01949a7947158a411fa3",
+    "https://m.kolesa.kz/content/news/treshhiny-v-zadnem-reduktore-massovaya-problema-zeekr-9x/",
+    "https://zeekr-info.com/9x/rear-reducer"
+   ],
+   "Горит низкий уровень охлаждающей жидкости": [
+    "https://zeekr-info.com/9x/maintenance",
+    "https://rg.ru/2026/01/22/grozit-stat-nedvizhimostiu-pochemu-zeekr-9x-v-rf-lomaiutsia-i-skolko-stoit-remont.html",
+    "https://www.autonews.ru/news/697a01949a7947158a411fa3"
+   ],
+   "Утром трогается внатяг или со стуком": [
+    "https://zeekr-info.com/9x/maintenance",
+    "владельцев: 3"
+   ],
+   "Выдвижной порог не выходит или не убирается": [
+    "https://zeekr-info.com/9x/maintenance",
+    "https://zevs-service.ru/to-zeekr"
+   ]
+  }
  },
  "description": "Ремонт и ТО Zeekr 9X (Зикр 9X) в Минске: задний редуктор, пневмоподвеска, батарея. Регламент по пробегу, объёмы и допуски масел. Цену назовём до начала работ."
 }
