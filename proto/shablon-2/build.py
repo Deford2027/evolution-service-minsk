@@ -82,6 +82,14 @@ faq = sub1(r'<div class="w-faq__cols">.*(?=</div>\s*</section>)', f'<div class="
 
 out = [hero, slabye, cta(*d['cta'][0], '#zapis'), diag, to, zh, cta(*d['cta'][1], '#zapis'), usl, ver,
        secs['Почему сюда'], secs['Живые фото работ'], secs['Текстовые отзывы'], faq, secs['Форма и контакт'], secs['Перелинковка']]
+# ворота: название не чаще 12 раз – в общих блоках хватает «машины», имя остаётся в заголовках и данных модели
+nm = '(?:' + '|'.join(re.escape(x).replace('\\ ', ' ') for x in sorted({N, html.escape(N), N.split(' ', 1)[-1]}, key=len, reverse=True)) + ')'
+def bez_imeni(x):
+    for pat, na in ((rf'Видим все блоки {nm}\.', 'Видим все блоки машины.'), (rf'Запишите {nm} на ТО', 'Запишитесь на ТО'),
+                    (rf'Что подготовить: пробег {nm} и', 'Что подготовить: пробег и'), (rf'Почему владельцы {nm} выбирают нас', 'Почему выбирают нас')):
+        x = re.sub(pat.replace(' ', r'[ \u00a0]'), na, x)
+    return x
+out = [bez_imeni(x) if x else x for x in out]
 out = [re.sub(r' data-(?:n|next|proof)="[^"]*"', '', x) for x in out if x]
 
 def ld(m):

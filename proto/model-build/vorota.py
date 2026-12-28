@@ -36,7 +36,7 @@ for f in sorted(ROOT.glob('brands/*/*/index.html')):
     t = f.read_text(encoding='utf8')
     nm = names(t)
     osob = re.search(r'data-name="Особенности модели".*?</section>', t, re.S)
-    prose = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', ' '.join(re.findall(r'<(?:p|h1|h2|li)\b[^>]*>(.*?)</(?:p|h1|h2|li)>', re.sub(r'<a\b.*?</a>|<table\b.*?</table>', ' ', t[t.find('<main'):], flags=re.S), re.S)))).split())
+    prose = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', ' '.join(re.findall(r'<(?:p|h1|h2|li)\b[^>]*>(.*?)</(?:p|h1|h2|li)>', re.sub(r'<a\b.*?</a>|<table\b.*?</table>', ' ', t[t.find('<main'):t.find('</main>')], flags=re.S), re.S)))).split())
     model = nm[1] if len(nm) > 1 else ''
     pages[f'{f.parts[-3]}/{f.parts[-2]}'] = dict(sh=shingles(visible(t[t.find('<main'):t.find('</main>')]), nm),
         fakty=bool(osob and '<li>' in osob.group(0)), povtor=prose.count(nm[-1]) if nm else 0, model=model)
