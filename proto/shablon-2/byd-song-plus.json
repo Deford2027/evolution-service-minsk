@@ -182,7 +182,7 @@
    ],
    [
     "Запас хода на батарее, CLTC",
-    "до 150 км",
+    "75–160 км, зависит от года",
     "520–605 км"
    ],
    [
@@ -276,7 +276,11 @@
     "https://www.ixbt.com/news/2023/08/04/gibridy-byd-okazalis-samymi-problemnymi--polzovateli-zhalujutsja-chto-mashiny-sami-perekljuchajutsja-s.html",
     "https://www.mentoday.ru/technics/garage/samye-nenadejnye-kitaiskie-avtomobili-vladelcy-kakih-mashin-chashche-vsego-stalkivayutsya-s-problemami/"
    ]
-  }
+  },
+  "сверка 28.12.2026": [
+   "https://data.carnewschina.com/song-plus-dm-i/2023/params",
+   "https://carnewschina.com/2024/07/25/byd-song-l-and-song-plus-launch-with-dm-5-0-phev-powertrain-range-up-to-1500-km/"
+  ]
  },
  "description": "Ремонт и ТО BYD Song Plus (БИД Сонг Плюс) в Минске: DM-i и EV. Подвеска, редуктор, батарея, русификация. Регламент и объёмы масла, цена до начала работ."
 }

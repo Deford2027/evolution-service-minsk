@@ -119,6 +119,7 @@ figure.w-stack { gap: 8px; }
 .hero--in p { color: rgba(255,255,255,.75); max-width: 600px; }
 .hero--in b { color: #fff; font-weight: 500; }
 .hero--in ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: rgba(255,255,255,.85); }
+.hero--in .hero__fakty { max-width: 520px; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
 main .hero--in ul li { position: relative; padding-left: 16px; line-height: 1.5; }
 main .hero--in ul li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: #6fc2b9; }
 .hero--in .w-crumbs { color: rgba(255,255,255,.6); }

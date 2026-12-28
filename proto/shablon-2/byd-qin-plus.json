@@ -192,12 +192,12 @@
    ],
    [
     "Батарея",
-    "от 7,68 до 15,8 кВт·ч",
+    "от 7,68 до 25,28 кВт·ч, зависит от года",
     "48 или 57,6 кВт·ч"
    ],
    [
     "Запас хода на батарее",
-    "43–90 км (WLTC), версии 2025 года",
+    "43–90 км (WLTC) у версий 2025 года, до 210 км (CLTC) у 2026",
     "420–510 км (CLTC)"
    ],
    [
@@ -254,7 +254,7 @@
   ],
   "двигатель BYD472QA: 0W-20, 3 л (руководство BYD Chazor DM-i, та же установка)": [
    "https://glav-auto.ru/encyclopedia/car/byd/destroyer-05/1-pokolenie/reglament/byd472qa",
-    "https://dav.kz/baza-znanii/byd-destroyer-05-dm-i-maslo-zhidkosti/"
+   "https://dav.kz/baza-znanii/byd-destroyer-05-dm-i-maslo-zhidkosti/"
   ],
   "интервалы EV (сервисная книжка BYD, Бразилия); редуктор и тормозная жидкость – справочник владельца": [
    "https://www.byd.com/material/byd-site/br/manuais-p%C3%B3s-vendas/updates_15.08./EV_MG_26028_scr_Site.pdf",
@@ -280,6 +280,9 @@
    "https://www.auto-data.net/en/byd-qin-plus-ii-facelift-2025-dm-i-1.5l-7.68-kwh-163hp-plug-in-hybrid-e-cvt-56322",
    "https://www.auto-data.net/en/byd-qin-plus-ii-facelift-2025-dm-i-1.5l-15.8-kwh-163hp-plug-in-hybrid-e-cvt-56323",
    "https://www.autohome.com.cn/news/202502/1303971.html"
+  ],
+  "сверка 28.12.2026": [
+   "https://www.auto-data.net/en/byd-qin-plus-ii-facelift-2025-dm-i-1.5l-25.28-kwh-163hp-plug-in-hybrid-e-cvt-56315"
   ]
  },
  "description": "Ремонт и ТО BYD Qin Plus (БИД Цинь Плюс) в Минске: проверка батареи DM-i по отзыву, редуктор EV, кондиционер, подвеска. Регламент, объёмы и допуски масел."

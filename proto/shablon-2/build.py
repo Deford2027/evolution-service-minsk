@@ -51,7 +51,7 @@ def cta(t, btn, href):
     return f'<section class="w-block w-cta-strip" data-name="Плашка">\n  <div class="w-wrap"><div class="w-cta"><p>{e(t)}</p><a class="btn btn--green w-btn" href="{href}">{e(btn)}</a></div></div>\n</section>'
 
 hero = secs['Первый экран']
-hero = sub1(r'(?<=</h1>)\s*<p>.*?</p>\s*<ul>.*?</ul>', f'\n    <p>{e(d["hero"]["p"])}</p>\n    <ul>' + ''.join(f'<li><b>{e(x)}</b> – {e(y)}</li>' for x, y in d['hero']['li']) + '</ul>', hero)
+hero = sub1(r'(?<=</h1>)\s*<p>.*?</p>\s*<ul>.*?</ul>', f'\n    <p>{e(d["hero"]["p"])}</p>\n    <ul class="hero__fakty">' + ''.join(f'<li><b>{e(x)}</b> – {e(y)}</li>' for x, y in d['hero']['li']) + '</ul>', hero)
 
 s = d['slabye']
 slabye = sec('Слабые места', f'Что ломается на {N}?', top(s) + '<div class="w-grid" style="--cols:2;--cols-m:1">' + ''.join(f'<article class="w-card"><h3>{e(h)}</h3><p>{e(p)}</p><p><b>Что сделаем:</b> {e(x[0].lower() + x[1:])}</p></article>' for h, p, x in s['cards']) + '</div>', 'slabye')
