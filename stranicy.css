@@ -173,8 +173,8 @@ main .hero--in ul li::before { content: ''; position: absolute; left: 0; top: .6
   .w-cta .btn { width: 100%; }
   .w-table th, .w-table td { padding: 12px 14px; }
   .w-table--3 th, .w-table--3 td { padding: 12px 10px; font-size: 14px; hyphens: auto; overflow-wrap: anywhere; }
-  .w-table--3 th { font-size: 12px; }
-  .w-table--3 td:last-child:not(:first-child) { min-width: 0; }
+  .w-table--3 th { font-size: 12px; hyphens: manual; overflow-wrap: normal; }
+  .w-table--3 td:last-child:not(:first-child) { min-width: 0; overflow-wrap: normal; }
   .w-fold:not(.open) tr:nth-child(n+7) { display: none; }
   .w-fold--3:not(.open) tr:nth-child(n+5) { display: none; }
   .w-fold-ul:not(.open) li:nth-child(n+5) { display: none; }

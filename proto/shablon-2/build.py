@@ -20,7 +20,8 @@ P, N = '/evolution-service-minsk', d['full']
 def e(x):
     # число с разрядами и единица измерения не рвутся на переносе строки
     x = re.sub(r'(?<=\d) (?=\d{3}\b)', '\u00a0', x)
-    return html.escape(re.sub(r'(?<=\d) (?=(?:км|мм|кг|л|кВт|В|год|года)\b)', '\u00a0', x))
+    x = re.sub(r'\b(DOT) (?=\d)|\b(по) (?=VIN\b)', lambda m: (m[1] or m[2]) + '\u00a0', x)
+    return html.escape(re.sub(r'(?<=\d) (?=(?:км|мм|кг|л|кВт|В|год|года)\b|°C)', '\u00a0', x))
 a, b = src.index('<main>'), src.index('</main>')
 head, main, tail = src[:a], src[a:b], src[b:]
 secs = {}
